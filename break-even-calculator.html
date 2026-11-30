@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break-Even Calculator — How Many Sales Pay for Your AI Tool? | AI Tools That Pay</title>
+<meta name="description" content="How many sales does it take to pay for an AI tool? Enter the tool cost, your sale price, traffic and conversion rate — see the break-even number live.">
+<style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;margin:0;color:#1f2937;line-height:1.65}
+.atp-bar{background:#0A1628;color:#fff;padding:14px 20px}
+.atp-bar a{color:#fff;text-decoration:none;font-weight:700}
+.atp-bar a span{color:#22C55E}
+.atp-bar .atp-nav{float:right}
+.atp-bar .atp-nav a{color:#cbd5e1;font-weight:400;margin-left:18px;font-size:14px}
+.atp-wrap{max-width:820px;margin:0 auto;padding:24px 20px 40px}
+.atp-wrap h1{font-size:28px;line-height:1.3;color:#0A1628}
+.atp-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:32px 0}
+.atp-cta a{color:#15803d}
+.atp-foot{border-top:1px solid #e2e8f0;padding:20px;text-align:center;font-size:14px;color:#6b7280}
+.atp-foot a{color:#15803d}
+@media (max-width:600px){.atp-bar .atp-nav{display:none}}
+</style>
+</head>
+<body>
+<div class="atp-bar"><a href="https://aitoolspay.com/">AI Tools <span>That Pay</span></a><span class="atp-nav"><a href="index.html">All calculators</a><a href="https://aitoolspay.com/tools/">Tool guides</a><a href="https://www.youtube.com/@PayWithAITools">YouTube</a></span></div>
+<div class="atp-wrap">
+<h1>Break-Even Calculator — How Many Sales Pay for Your AI Tool?</h1>
+<style>
+.atp-tool{font-family:inherit;max-width:760px;margin:0 auto}
+.atp-tool .atp-box{border:2px solid #0A1628;border-radius:12px;padding:20px;background:#fff;margin:20px 0}
+.atp-tool .atp-results{background:#0A1628;color:#fff;border-radius:12px;padding:20px;margin:20px 0}
+.atp-tool .atp-results .atp-big{font-size:2em;font-weight:700;color:#22C55E}
+.atp-tool label.atp-field{display:block;margin:14px 0;font-weight:700}
+.atp-tool label.atp-field input{width:100%;padding:10px;margin-top:6px;border:2px solid #0A1628;border-radius:8px;font-size:1em;box-sizing:border-box}
+.atp-tool .atp-note{font-size:.9em;color:#555;font-weight:400}
+.atp-tool .atp-yes{color:#22C55E;font-weight:700}
+.atp-tool .atp-no{color:#ff9d9d;font-weight:700}
+.atp-tool table{width:100%;border-collapse:collapse;margin:16px 0}
+.atp-tool th,.atp-tool td{border:1px solid #ddd;padding:8px;text-align:left}
+.atp-tool th{background:#0A1628;color:#fff}
+</style>
+<div class="atp-tool">
+<p><strong>TL;DR: A $20 tool that needs one $25 sale a month to pay for itself is cheap. Enter your tool cost, sale price, traffic, and conversion rate to see your break-even number.</strong></p>
+<p><strong>Price checked:</strong> November 21, 2026. Tool prices used in the examples below (ChatGPT Plus $20/month, Claude Pro $20/month, Make Core $12/month billed annually) were verified against official pricing pages and our workspace verification notes dated November 20, 2026. Re-check before you buy — prices change and vary by country.</p>
+
+<div class="atp-workspace">
+<div class="atp-box">
+<label class="atp-field">Tool cost per month ($)
+<input type="number" id="atp-cost" value="20" min="0" step="0.01" oninput="atpCalc()">
+<span class="atp-note">Example: ChatGPT Plus is $20/month.</span></label>
+<label class="atp-field">Price per sale ($)
+<input type="number" id="atp-price" value="25" min="0" step="0.01" oninput="atpCalc()">
+<span class="atp-note">What one customer pays you — one template, one gig, one month of a service.</span></label>
+<label class="atp-field">Monthly visitors
+<input type="number" id="atp-visitors" value="1000" min="0" step="1" oninput="atpCalc()">
+<span class="atp-note">People who see your offer each month — website, Etsy shop, or social profile.</span></label>
+<label class="atp-field">Conversion rate (%)
+<input type="number" id="atp-conv" value="1" min="0" max="100" step="0.1" oninput="atpCalc()">
+<span class="atp-note">1% is an example only — change it to your own rate. It means 1 in 100 visitors buys.</span></label>
+</div>
+
+<div class="atp-results" aria-live="polite">
+<p>Sales per month needed to cover the tool: <span class="atp-big" id="atp-needed">—</span></p>
+<p>At your traffic and conversion rate, you make about <strong id="atp-expected">—</strong> sales per month, earning about <strong id="atp-revenue">—</strong>.</p>
+<p id="atp-verdict"></p>
+</div>
+</div>
+<h2>How many sales pay for your AI tool?</h2>
+<p>Every paid AI tool has a break-even point: the number of sales per month that covers its cost. If you sell a $25 template, a $20 tool needs less than one sale a month. If you sell a $2 prompt pack, the same tool needs ten sales. This calculator works out your number from your own traffic and conversion rate — not from anyone else's income claims.</p>
+
+
+<h2>What does break-even look like for common tools?</h2>
+<p>These examples use a $25 sale price and a 1% conversion rate:</p>
+<div class="atp-table-scroll" tabindex="0" role="region" aria-label="Reference table">
+<table>
+<thead><tr><th>Tool</th><th>Cost/month</th><th>Sales needed/month</th><th>Visitors needed/month</th></tr></thead>
+<tbody>
+<tr><td>ElevenLabs Starter (annual billing)</td><td>$5</td><td>1</td><td>100</td></tr>
+<tr><td>Suno Pro (annual billing)</td><td>$8</td><td>1</td><td>100</td></tr>
+<tr><td>Make Core (annual billing)</td><td>$12</td><td>1</td><td>100</td></tr>
+<tr><td>ChatGPT Plus</td><td>$20</td><td>1</td><td>100</td></tr>
+<tr><td>Claude Pro</td><td>$20</td><td>1</td><td>100</td></tr>
+<tr><td>Zapier Professional (annual billing)</td><td>$19.99</td><td>1</td><td>100</td></tr>
+<tr><td>OpusClip Pro (annual billing)</td><td>$14.50</td><td>1</td><td>100</td></tr>
+</tbody>
+</table>
+</div>
+<p class="atp-note">At a $25 sale price, almost any single AI tool breaks even on one sale a month. The cost is rarely the problem — getting 100 visitors who trust you enough to buy is the real work. Prices checked November 21, 2026.</p>
+
+<h2>How do I raise my conversion rate instead of buying more tools?</h2>
+<p>Doubling your conversion rate from 1% to 2% doubles your sales without spending a dollar more. Three honest ways to do it: show the product working (a real screenshot or demo, not a stock photo), answer the one question buyers actually ask before they buy, and make the first step free — a sample, a preview, or a free tier. A tool cannot fix an offer nobody understands.</p>
+
+<h2>Frequently asked questions</h2>
+<p><strong>What if my tool costs more than one sale?</strong><br>Then divide the tool cost by your sale price and round up. A $60 tool and a $25 sale need 3 sales a month (2.4 rounded up), because you cannot sell 0.4 of a product.</p>
+<p><strong>What conversion rate should I expect?</strong><br>There is no honest universal number. New shops often see well under 1%; established shops with warm traffic can see 2–5%. Start with 1% as a planning example, then replace it with your real rate once you have 30 days of data.</p>
+<p><strong>Does break-even mean the tool is worth it?</strong><br>Not quite. Break-even means the tool pays for itself. Worth it means it also pays for your time. If a tool costs $20 but takes 10 hours a month to run, your time is the bigger cost — see our <a href="https://aitoolspay.com/tools/automation-roi-calculator/">Small Business Automation ROI Calculator</a>.</p>
+<p><strong>What if I sell a service, not a product?</strong><br>Use your price per client instead of price per sale. A $20 tool that helps you land one $200 client a month breaks even ten times over — the same maths, different label.</p>
+
+<h2>Affiliate disclosure</h2>
+<p>Some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. It never changes our prices or our verdicts.</p>
+
+<h2>Price checked</h2>
+<p><strong>Checked November 21, 2026.</strong> Sources: official pricing pages and our workspace verification notes dated November 20, 2026. Prices change and vary by country — re-check before you buy.</p>
+
+<script>
+function atpNum(id, fallback) {
+  var v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) || v < 0 ? fallback : v;
+}
+function atpCalc() {
+  var cost = atpNum('atp-cost', 0);
+  var price = atpNum('atp-price', 0);
+  var visitors = atpNum('atp-visitors', 0);
+  var conv = atpNum('atp-conv', 0);
+  var neededEl = document.getElementById('atp-needed');
+  var expectedEl = document.getElementById('atp-expected');
+  var revenueEl = document.getElementById('atp-revenue');
+  var verdictEl = document.getElementById('atp-verdict');
+  if (price <= 0) {
+    neededEl.textContent = 'Enter a sale price above $0';
+    expectedEl.textContent = '—';
+    revenueEl.textContent = '—';
+    verdictEl.textContent = 'The calculator needs a price per sale to work out how many sales cover the tool cost.';
+    return;
+  }
+  var needed = Math.ceil(cost / price);
+  var expected = visitors * (conv / 100);
+  var revenue = expected * price;
+  neededEl.textContent = cost <= 0 ? '0 — the tool is free' : needed + (needed === 1 ? ' sale' : ' sales');
+  expectedEl.textContent = expected.toFixed(1);
+  revenueEl.textContent = '$' + revenue.toFixed(2);
+  if (cost <= 0) {
+    verdictEl.innerHTML = '<span class="atp-yes">A free tool always breaks even.</span> The only cost is your time.';
+  } else if (expected >= needed) {
+    var surplus = revenue - cost;
+    verdictEl.innerHTML = '<span class="atp-yes">Yes — it covers the cost.</span> You earn about $' + surplus.toFixed(2) + ' more than the tool costs each month, before your time and other costs.';
+  } else if (conv <= 0) {
+    verdictEl.innerHTML = '<span class="atp-no">Not yet — it does not cover the cost.</span> With a 0% conversion rate you make no sales. Raise the conversion rate above 0% to see how many visitors you would need.';
+  } else {
+    var shortfall = needed - expected;
+    verdictEl.innerHTML = '<span class="atp-no">Not yet — it does not cover the cost.</span> You are about ' + shortfall.toFixed(1) + ' sale(s) short per month. You need ' + Math.ceil(needed / (conv / 100)) + ' visitors a month at this conversion rate, or a higher conversion rate, or a higher sale price.';
+  }
+}
+atpCalc();
+</script>
+</div>
+<div class="atp-cta"><strong>More from AI Tools That Pay:</strong> the full playbook for this tool, comparisons and more free calculators at <a href="https://aitoolspay.com/tools/break-even-calculator/">aitoolspay.com</a> &mdash; and the video test on <a href="https://www.youtube.com/@PayWithAITools">YouTube</a>.</div>
+</div>
+<div class="atp-foot">Free and open source (MIT) &mdash; <a href="https://aitoolspay.com/">aitoolspay.com</a> &middot; <a href="https://www.youtube.com/@PayWithAITools">YouTube</a></div>
+</body>
+</html>

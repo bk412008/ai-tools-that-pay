@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short-Form Video Earnings Estimator — Shorts & TikTok Pay Per 1,000 Views | AI Tools That Pay</title>
+<meta name="description" content="Shorts pay $0.03-$0.33 per 1,000 views and TikTok pays $0.40-$1.00 per 1,000 qualified views. Enter your monthly views and see the range.">
+<style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;margin:0;color:#1f2937;line-height:1.65}
+.atp-bar{background:#0A1628;color:#fff;padding:14px 20px}
+.atp-bar a{color:#fff;text-decoration:none;font-weight:700}
+.atp-bar a span{color:#22C55E}
+.atp-bar .atp-nav{float:right}
+.atp-bar .atp-nav a{color:#cbd5e1;font-weight:400;margin-left:18px;font-size:14px}
+.atp-wrap{max-width:820px;margin:0 auto;padding:24px 20px 40px}
+.atp-wrap h1{font-size:28px;line-height:1.3;color:#0A1628}
+.atp-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:32px 0}
+.atp-cta a{color:#15803d}
+.atp-foot{border-top:1px solid #e2e8f0;padding:20px;text-align:center;font-size:14px;color:#6b7280}
+.atp-foot a{color:#15803d}
+@media (max-width:600px){.atp-bar .atp-nav{display:none}}
+</style>
+</head>
+<body>
+<div class="atp-bar"><a href="https://aitoolspay.com/">AI Tools <span>That Pay</span></a><span class="atp-nav"><a href="index.html">All calculators</a><a href="https://aitoolspay.com/tools/">Tool guides</a><a href="https://www.youtube.com/@PayWithAITools">YouTube</a></span></div>
+<div class="atp-wrap">
+<h1>Short-Form Video Earnings Estimator — Shorts & TikTok Pay Per 1,000 Views</h1>
+<style>
+.atp-tool{font-family:inherit;max-width:760px;margin:0 auto}
+.atp-tool .atp-box{border:2px solid #0A1628;border-radius:12px;padding:20px;background:#fff;margin:20px 0}
+.atp-tool .atp-results{background:#0A1628;color:#fff;border-radius:12px;padding:20px;margin:20px 0}
+.atp-tool .atp-results .atp-big{font-size:2em;font-weight:700;color:#22C55E}
+.atp-tool label.atp-field{display:block;margin:14px 0;font-weight:700}
+.atp-tool label.atp-field input[type="number"]{width:100%;padding:10px;margin-top:6px;border:2px solid #0A1628;border-radius:8px;font-size:1em;box-sizing:border-box}
+.atp-tool .atp-note{font-size:.9em;color:#555;font-weight:400}
+.atp-tool .atp-plat{display:flex;flex-wrap:wrap;gap:8px}
+.atp-tool .atp-plat label{border:2px solid #0A1628;border-radius:999px;padding:8px 14px;cursor:pointer}
+.atp-tool .atp-plat input{accent-color:#22C55E}
+.atp-tool .atp-plat label.atp-picked{background:#22C55E;border-color:#22C55E}
+.atp-tool .atp-email{border-color:#22C55E}
+.atp-tool table{width:100%;border-collapse:collapse;margin:16px 0}
+.atp-tool th,.atp-tool td{border:1px solid #ddd;padding:8px;text-align:left}
+.atp-tool th{background:#0A1628;color:#fff}
+</style>
+<div class="atp-tool">
+<p><strong>TL;DR: Shorts pay roughly $0.03–$0.33 per 1,000 views and TikTok pays $0.40–$1.00 per 1,000 qualified views. Enter your monthly views and audience mix to see the estimated monthly range — and how many views $100 a month actually takes.</strong></p>
+<p><strong>Price checked:</strong> November 21, 2026. Shorts RPMs from AIR Media-Tech's study of 274 monetized channels (updated September 2026): most niches $0.07–$0.20 per 1,000 views, US audiences about $0.33, music up to $1.48. TikTok Creator Rewards $0.40–$1.00 per 1,000 qualified views from creator-reported 2026 data (TikTok publishes no fixed rate). All figures are planning ranges, never promises — no platform publishes what your channel will earn.</p>
+
+<h2>How much do Shorts and TikTok actually pay?</h2>
+<p>Far less per view than long videos — and the gap is the whole story. A long video pays the creator 55% of its own ad revenue; a Short pays from a <strong>shared pool</strong>, and the creator keeps 45% of their allocated share. That is why Shorts pay roughly $0.03–$0.33 per 1,000 views while long-form pays $1–$10. TikTok's Creator Rewards Program pays more per view — $0.40–$1.00 per 1,000 <strong>qualified</strong> views — but only on videos at least 60 seconds long, and only qualified views count (original, high-retention, from eligible countries), which is a fraction of the view count on the video. This calculator uses the published ranges so you can plan honestly, instead of multiplying your views by a rate from a viral screenshot.</p>
+
+<div class="atp-box">
+<p><strong>Platform</strong></p>
+<div class="atp-plat" id="atp-platform">
+<label><input type="radio" name="atp-platform" value="shorts" checked onchange="atpSfMode(); atpSfCalc()"> YouTube Shorts</label>
+<label><input type="radio" name="atp-platform" value="tiktok" onchange="atpSfMode(); atpSfCalc()"> TikTok (Creator Rewards)</label>
+</div>
+<label class="atp-field">Monthly views
+<input type="number" id="atp-views" value="1000000" min="0" step="10000" oninput="atpSfCalc()">
+<span class="atp-note">For Shorts: engaged views from YouTube Studio, not all views — since March 31, 2025 the public view count includes every play and replay, but YouTube pays on engaged views. For TikTok: qualified views, not the number on the video.</span></label>
+<label class="atp-field" id="atp-aud-wrap">Where are your viewers?
+<select id="atp-audience" onchange="atpSfCalc()" style="width:100%;padding:10px;margin-top:6px;border:2px solid #0A1628;border-radius:8px;font-size:1em;box-sizing:border-box">
+<option value="mixed" selected>Mixed countries — $0.03–$0.17 per 1,000</option>
+<option value="us">Mostly US, UK, Canada, Australia — $0.07–$0.33 per 1,000</option>
+<option value="low">Mostly India, Southeast Asia, Latin America — $0.01–$0.05 per 1,000</option>
+</select>
+<span class="atp-note">Where viewers live matters more for Shorts than for long videos: US audiences pay about $0.33 per 1,000, India about $0.01.</span></label>
+<label class="atp-field">Your own RPM per 1,000 views ($) — optional, overrides the range above
+<input type="number" id="atp-rpm" value="" min="0" step="0.01" placeholder="Leave blank to use the range" oninput="atpSfCalc()">
+<span class="atp-note">Find yours in YouTube Studio under Analytics, Revenue, filtered to Shorts — or your TikTok Creator Rewards dashboard. If you enter one, the result is a single number, not a range.</span></label>
+</div>
+
+<div class="atp-results" aria-live="polite">
+<p>Estimated earnings per month: <span class="atp-big" id="atp-earn">—</span></p>
+<p>Rate used: <strong id="atp-rate">—</strong></p>
+<p>Views needed for $100 a month: <strong id="atp-v100">—</strong></p>
+<p>Views needed for $500 a month: <strong id="atp-v500">—</strong></p>
+<p>Views needed for $1,000 a month: <strong id="atp-v1000">—</strong></p>
+<p id="atp-verdict"></p>
+</div>
+
+<div class="atp-box atp-email">
+<h2>Get the free prompt pack + new tools by email</h2>
+<p>Join the free email list — the full prompt pack for this tool, plus every new tool and playbook we publish. No spam, unsubscribe anytime.</p>
+</div>
+
+<h2>How is the estimate calculated?</h2>
+<p>The formula is the same one the platforms use for RPM, run backwards: <strong>monthly earnings = monthly views &times; RPM &divide; 1,000</strong>. The ranges used:</p>
+<table>
+<thead><tr><th>Platform and audience</th><th>Low RPM</th><th>High RPM</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>YouTube Shorts, mixed countries</td><td>$0.03</td><td>$0.17</td><td>AIR Media-Tech, 274 channels, Sep 2026</td></tr>
+<tr><td>YouTube Shorts, US-heavy audience</td><td>$0.07</td><td>$0.33</td><td>AIR Media-Tech country data, Nov 2026</td></tr>
+<tr><td>YouTube Shorts, low-RPM countries</td><td>$0.01</td><td>$0.05</td><td>AIR Media-Tech country data, Nov 2026</td></tr>
+<tr><td>TikTok Creator Rewards (qualified views)</td><td>$0.40</td><td>$1.00</td><td>Creator-reported 2026 data; TikTok publishes no fixed rate</td></tr>
+</tbody>
+</table>
+<p>Views needed for a monthly amount = amount &divide; RPM &times; 1,000, shown at both ends of the range. Music is the one exception on Shorts: small music channels reached $1.48 per 1,000 views in the AIR study, several times any other niche, thanks to Content ID — the ranges above do not include it.</p>
+
+<h2>Can you show one worked example?</h2>
+<p>Yes — <strong>1,000,000 Shorts views a month with a mixed audience</strong>:</p>
+<table>
+<thead><tr><th>Step</th><th>Maths</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Low end</td><td>1,000,000 &times; $0.03 &divide; 1,000</td><td>$30.00</td></tr>
+<tr><td>High end</td><td>1,000,000 &times; $0.17 &divide; 1,000</td><td>$170.00</td></tr>
+<tr><td><strong>Estimated month</strong></td><td>$30–$170</td><td><strong>$30.00–$170.00</strong></td></tr>
+<tr><td>Views for $100 a month</td><td>$100 &divide; $0.03–$0.17 &times; 1,000</td><td>588,235–3,333,333</td></tr>
+</tbody>
+</table>
+<p>The same million views on <strong>TikTok Creator Rewards</strong> (qualified views) pays <strong>$400–$1,000</strong>, and $100 a month takes <strong>100,000–250,000 qualified views</strong>. A US-heavy Shorts audience at 1,000,000 views pays <strong>$70–$330</strong>. And 500,000 Shorts views with a mixed audience pays only <strong>$15–$85</strong> — which is why Shorts alone rarely pay the bills, and why our own channel treats Shorts as traffic for long videos, not as income.</p>
+<p class="atp-note">Try these exact inputs in the calculator above — the results match. These are worked examples from the published ranges, not promises: half the channels in the AIR study did worse than the median, and your rate depends on your niche, your audience, and your retention.</p>
+
+<h2>Do Shorts views count toward YouTube Partner Program?</h2>
+<p>Shorts views do <strong>not</strong> count toward watch hours — only long-form watch time does. For the Shorts path to YPP, YouTube counts valid public Shorts views over 90 days. From <strong>February 1, 2027</strong>, a channel needs 1,000 subscribers plus either 8,000 qualified watch hours in the last 365 days or <strong>20 million qualified Shorts views in the last 90 days</strong>. Our <a href="https://aitoolspay.com/tools/youtube-earnings-calculator/">YouTube Earnings Calculator</a> works out the long-form side, including months to 1,000 subscribers and to 4,000 or 8,000 watch hours.</p>
+
+<h2>What does TikTok require before it pays anything?</h2>
+<p>Creator Rewards eligibility: at least <strong>10,000 followers</strong>, at least <strong>100,000 video views in the last 30 days</strong>, an account owner aged 18 or older, and good standing. Only videos <strong>60 seconds or longer</strong> qualify — a 48-second video earns nothing from Rewards no matter how many times it is watched. Rewards are calculated on qualified views, which filter out replays, low-retention views, and views from ineligible regions; on a typical account qualified views run at a fraction of the public view count. TikTok's own documentation confirms the programme pays on qualified views and RPM, not on the total public count.</p>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Why is the range so wide?</strong><br>Because RPM is not a platform constant — it is an output of your niche, your audience's countries, and your retention. A US finance audience pays several times an Indian entertainment audience for the same million views. Use the low end for planning; treat the high end as a good month, not a promise.</p>
+<p><strong>Should I chase Shorts or long videos for money?</strong><br>Long videos, by a wide margin: the same million views pays roughly $2,300 at the median long-form RPM against $70–$200 for Shorts. Shorts are worth doing for discovery — our own Shorts point viewers at the long videos — but as a sole income source they need tens of millions of views a month.</p>
+<p><strong>Does TikTok pay more than Shorts?</strong><br>Per qualified view, yes — about 3–10 times more. But TikTok pays only on qualified views from videos over 60 seconds, and its payout is a residual share of ad income, not a contractual split like YouTube's 55%. Both platforms pay far less than brand deals, affiliate commissions, or selling a product to the same audience.</p>
+
+<h2>Affiliate disclosure</h2>
+<p>Some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. It never changes our prices or our verdicts. The calculator itself is free and uses only the numbers you type in.</p>
+
+<h2>Price checked</h2>
+<p><strong>Checked November 21, 2026.</strong> Sources: AIR Media-Tech, "What Is YouTube Shorts RPM in Your Niche in 2026?" (274 channels, updated September 2026) and country RPM data (November 2026); TikTok Creator Rewards $0.40–$1.00 per 1,000 qualified views from multiple creator-reported 2026 sources (Soundstripe, Gelato, Printify — TikTok publishes no fixed rate); YPP thresholds from YouTube's August 10, 2026 announcement. Rates change — check your own Studio or Rewards dashboard for your real RPM.</p>
+
+<script>
+function atpSfNum(id, fallback) {
+  var v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) || v < 0 ? fallback : v;
+}
+function atpSfMoney(n) { return '$' + n.toFixed(2); }
+function atpSfInt(n) { return Math.round(n).toLocaleString('en-US'); }
+function atpSfMode() {
+  document.querySelectorAll('#atp-platform label').forEach(function(l) {
+    var input = l.querySelector('input');
+    l.classList.toggle('atp-picked', input ? input.checked : false);
+  });
+  var plat = document.querySelector('input[name="atp-platform"]:checked');
+  var isShorts = plat ? plat.value === 'shorts' : true;
+  document.getElementById('atp-aud-wrap').style.display = isShorts ? 'block' : 'none';
+}
+function atpSfCalc() {
+  var plat = document.querySelector('input[name="atp-platform"]:checked');
+  var isShorts = plat ? plat.value === 'shorts' : true;
+  var views = atpSfNum('atp-views', 0);
+  var customRpmRaw = document.getElementById('atp-rpm').value;
+  var customRpm = customRpmRaw === '' ? null : parseFloat(customRpmRaw);
+  if (customRpm !== null) {
+    if (isNaN(customRpm) || customRpm < 0) { customRpm = null; }
+  }
+  var low = 0.03;
+  var high = 0.17;
+  var rateLabel = '';
+  if (isShorts) {
+    var aud = document.getElementById('atp-audience');
+    var audVal = aud ? aud.value : 'mixed';
+    if (audVal === 'us') { low = 0.07; high = 0.33; rateLabel = 'YouTube Shorts, US-heavy audience'; }
+    else if (audVal === 'low') { low = 0.01; high = 0.05; rateLabel = 'YouTube Shorts, low-RPM countries'; }
+    else { low = 0.03; high = 0.17; rateLabel = 'YouTube Shorts, mixed countries'; }
+  } else {
+    low = 0.40;
+    high = 1.00;
+    rateLabel = 'TikTok Creator Rewards, qualified views';
+  }
+  var earnEl = document.getElementById('atp-earn');
+  var rateEl = document.getElementById('atp-rate');
+  var v100El = document.getElementById('atp-v100');
+  var v500El = document.getElementById('atp-v500');
+  var v1000El = document.getElementById('atp-v1000');
+  var verdictEl = document.getElementById('atp-verdict');
+  if (views <= 0) {
+    earnEl.textContent = '—';
+    rateEl.textContent = '—';
+    v100El.textContent = '—';
+    v500El.textContent = '—';
+    v1000El.textContent = '—';
+    verdictEl.textContent = 'Enter your monthly views above 0 — with no views there is nothing to estimate.';
+    return;
+  }
+  if (customRpm !== null) {
+    var earn = views * customRpm / 1000;
+    earnEl.textContent = atpSfMoney(earn) + ' per month';
+    rateEl.textContent = 'Your own RPM: $' + customRpm.toFixed(2) + ' per 1,000 views (' + rateLabel + ')';
+    v100El.textContent = customRpm > 0 ? atpSfInt(100 / customRpm * 1000) + ' views' : '—';
+    v500El.textContent = customRpm > 0 ? atpSfInt(500 / customRpm * 1000) + ' views' : '—';
+    v1000El.textContent = customRpm > 0 ? atpSfInt(1000 / customRpm * 1000) + ' views' : '—';
+    verdictEl.textContent = 'Using your own RPM from Studio or your Rewards dashboard — this is the most honest estimate on this page, because it is your rate, not a published range.';
+    return;
+  }
+  var earnLow = views * low / 1000;
+  var earnHigh = views * high / 1000;
+  earnEl.textContent = atpSfMoney(earnLow) + ' – ' + atpSfMoney(earnHigh) + ' per month';
+  rateEl.textContent = '$' + low.toFixed(2) + ' – $' + high.toFixed(2) + ' per 1,000 views (' + rateLabel + ')';
+  v100El.textContent = atpSfInt(100 / high * 1000) + ' – ' + atpSfInt(100 / low * 1000) + ' views';
+  v500El.textContent = atpSfInt(500 / high * 1000) + ' – ' + atpSfInt(500 / low * 1000) + ' views';
+  v1000El.textContent = atpSfInt(1000 / high * 1000) + ' – ' + atpSfInt(1000 / low * 1000) + ' views';
+  if (isShorts) {
+    verdictEl.textContent = 'Shorts pay a few percent of the long-form rate per view — use them for discovery and point viewers at long videos. Enter your own RPM from YouTube Studio above for the most honest number.';
+  } else {
+    verdictEl.textContent = 'TikTok pays only on qualified views from videos 60 seconds or longer — the public view count on a video is not the number that earns. Enter your own RPM from your Rewards dashboard above for the most honest number.';
+  }
+}
+atpSfMode();
+atpSfCalc();
+</script>
+</div>
+<div class="atp-cta"><strong>More from AI Tools That Pay:</strong> the full playbook for this tool, comparisons and more free calculators at <a href="https://aitoolspay.com/tools/short-form-video-earnings-calculator/">aitoolspay.com</a> &mdash; and the video test on <a href="https://www.youtube.com/@PayWithAITools">YouTube</a>.</div>
+</div>
+<div class="atp-foot">Free and open source (MIT) &mdash; <a href="https://aitoolspay.com/">aitoolspay.com</a> &middot; <a href="https://www.youtube.com/@PayWithAITools">YouTube</a></div>
+</body>
+</html>

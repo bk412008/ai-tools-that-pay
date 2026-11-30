@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markup & Margin Calculator — Price It Right, Keep Your Profit | AI Tools That Pay</title>
+<meta name="description" content="Markup is profit on cost, margin is profit on price — mixing them up is the commonest pricing error. Three modes: cost and price, target margin, markup.">
+<style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;margin:0;color:#1f2937;line-height:1.65}
+.atp-bar{background:#0A1628;color:#fff;padding:14px 20px}
+.atp-bar a{color:#fff;text-decoration:none;font-weight:700}
+.atp-bar a span{color:#22C55E}
+.atp-bar .atp-nav{float:right}
+.atp-bar .atp-nav a{color:#cbd5e1;font-weight:400;margin-left:18px;font-size:14px}
+.atp-wrap{max-width:820px;margin:0 auto;padding:24px 20px 40px}
+.atp-wrap h1{font-size:28px;line-height:1.3;color:#0A1628}
+.atp-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:32px 0}
+.atp-cta a{color:#15803d}
+.atp-foot{border-top:1px solid #e2e8f0;padding:20px;text-align:center;font-size:14px;color:#6b7280}
+.atp-foot a{color:#15803d}
+@media (max-width:600px){.atp-bar .atp-nav{display:none}}
+</style>
+</head>
+<body>
+<div class="atp-bar"><a href="https://aitoolspay.com/">AI Tools <span>That Pay</span></a><span class="atp-nav"><a href="index.html">All calculators</a><a href="https://aitoolspay.com/tools/">Tool guides</a><a href="https://www.youtube.com/@PayWithAITools">YouTube</a></span></div>
+<div class="atp-wrap">
+<h1>Markup & Margin Calculator — Price It Right, Keep Your Profit</h1>
+<style>
+.atp-tool{font-family:inherit;max-width:760px;margin:0 auto}
+.atp-tool .atp-box{border:2px solid #0A1628;border-radius:12px;padding:20px;background:#fff;margin:20px 0}
+.atp-tool .atp-results{background:#0A1628;color:#fff;border-radius:12px;padding:20px;margin:20px 0}
+.atp-tool .atp-results .atp-big{font-size:2em;font-weight:700;color:#22C55E}
+.atp-tool label.atp-field{display:block;margin:14px 0;font-weight:700}
+.atp-tool label.atp-field input[type="number"]{width:100%;padding:10px;margin-top:6px;border:2px solid #0A1628;border-radius:8px;font-size:1em;box-sizing:border-box}
+.atp-tool .atp-note{font-size:.9em;color:#555;font-weight:400}
+.atp-tool .atp-plat{display:flex;flex-wrap:wrap;gap:8px}
+.atp-tool .atp-plat label{border:2px solid #0A1628;border-radius:999px;padding:8px 14px;cursor:pointer}
+.atp-tool .atp-plat input{accent-color:#22C55E}
+.atp-tool .atp-plat label.atp-picked{background:#22C55E;border-color:#22C55E}
+.atp-tool .atp-email{border-color:#22C55E}
+.atp-tool table{width:100%;border-collapse:collapse;margin:16px 0}
+.atp-tool th,.atp-tool td{border:1px solid #ddd;padding:8px;text-align:left}
+.atp-tool th{background:#0A1628;color:#fff}
+</style>
+<div class="atp-tool">
+<p><strong>TL;DR: Markup is profit divided by cost, margin is profit divided by price — they are never the same number. Enter your cost and your price, your target margin, or your markup, and get all three plus the price that actually keeps your margin.</strong></p>
+<p><strong>Price checked:</strong> November 21, 2026. This tool is free and uses only the numbers you type in — there are no vendor prices on this page. The formulas are the standard definitions of markup and margin, and the worked examples are re-computed from their own inputs.</p>
+
+<div class="atp-workspace">
+<div class="atp-box">
+<p><strong>What do you want to work out?</strong></p>
+<div class="atp-plat" id="atp-mode">
+<label><input type="radio" name="atp-mode" value="price" checked onchange="atpMmMode(); atpMmCalc()"> Markup and margin from cost and price</label>
+<label><input type="radio" name="atp-mode" value="margin" onchange="atpMmMode(); atpMmCalc()"> Price from cost and target margin</label>
+<label><input type="radio" name="atp-mode" value="markup" onchange="atpMmMode(); atpMmCalc()"> Price from cost and markup</label>
+</div>
+<label class="atp-field">Cost per unit ($)
+<input type="number" id="atp-cost" value="25" min="0" step="0.5" oninput="atpMmCalc()">
+<span class="atp-note">Everything it costs to get one unit to the customer: materials or wholesale price, packaging, shipping, and payment fees. Leave out rent and software — those are paid from the profit per unit.</span></label>
+<label class="atp-field" id="atp-price-wrap">Selling price per unit ($)
+<input type="number" id="atp-price" value="41.67" min="0" step="0.5" oninput="atpMmCalc()">
+<span class="atp-note">The price you sell one unit for, before sales tax.</span></label>
+<label class="atp-field" id="atp-margin-wrap" style="display:none">Target margin (%)
+<input type="number" id="atp-margin" value="40" min="0" max="99" step="1" oninput="atpMmCalc()">
+<span class="atp-note">The share of the price you want to keep. A margin can never reach 100% — that would need a cost of zero.</span></label>
+<label class="atp-field" id="atp-markup-wrap" style="display:none">Markup to add (%)
+<input type="number" id="atp-markup" value="60" min="0" step="1" oninput="atpMmCalc()">
+<span class="atp-note">The percentage added on top of the cost. A markup has no ceiling.</span></label>
+<label class="atp-field">Units sold per month (optional)
+<input type="number" id="atp-units" value="100" min="0" step="10" oninput="atpMmCalc()">
+<span class="atp-note">How many units you realistically sell in a month — the calculator turns profit per unit into profit per month.</span></label>
+</div>
+
+<div class="atp-results" aria-live="polite">
+<p>Selling price: <span class="atp-big" id="atp-out-price">—</span></p>
+<p>Profit per unit: <strong id="atp-profit">—</strong></p>
+<p>Markup (profit &divide; cost): <strong id="atp-out-markup">—</strong></p>
+<p>Margin (profit &divide; price): <strong id="atp-out-margin">—</strong></p>
+<p>Price is cost &times; <strong id="atp-multiplier">—</strong></p>
+<p>Profit per month: <strong id="atp-monthly">—</strong></p>
+<p id="atp-verdict"></p>
+</div>
+</div>
+<h2>What is the difference between markup and margin?</h2>
+<p>Both describe the same profit — the selling price minus the cost — but they divide it by a different number. <strong>Markup</strong> divides profit by the <strong>cost</strong>: what you add on top of what you paid. <strong>Margin</strong> divides profit by the <strong>price</strong>: what you keep from what the customer paid. Because the price is always bigger than the cost, the margin is always the smaller percentage. Mixing them up is the commonest pricing error in small business: a seller who wants a 40% margin and adds 40% to the cost ends up with a margin of only 28.6% — and wonders where the profit went.</p>
+
+
+<div class="atp-box atp-email">
+<h2>Get the free prompt pack + new tools by email</h2>
+<p>Join the free email list — the full prompt pack for this tool, plus every new tool and playbook we publish. No spam, unsubscribe anytime.</p>
+</div>
+
+<h2>How are markup and margin calculated?</h2>
+<p>The formulas — all three modes use the same four:</p>
+<ul>
+<li><strong>Profit per unit</strong> = selling price &minus; cost.</li>
+<li><strong>Markup</strong> = profit &divide; cost. A 66.7% markup means you add two-thirds of the cost on top.</li>
+<li><strong>Margin</strong> = profit &divide; price. A 40% margin means you keep 40 cents of every dollar the customer pays.</li>
+<li><strong>Price from a target margin</strong> = cost &divide; (1 &minus; margin). <strong>Price from a markup</strong> = cost &times; (1 + markup).</li>
+<li><strong>Converting between them:</strong> margin = markup &divide; (1 + markup); markup = margin &divide; (1 &minus; margin).</li>
+</ul>
+
+<h2>Can you show one worked example?</h2>
+<p>Yes — a product that costs <strong>$25</strong> to make and sells for <strong>$41.67</strong>:</p>
+<div class="atp-table-scroll" tabindex="0" role="region" aria-label="Reference table">
+<table>
+<thead><tr><th>Step</th><th>Maths</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Profit per unit</td><td>$41.67 &minus; $25</td><td>$16.67</td></tr>
+<tr><td>Markup</td><td>$16.67 &divide; $25</td><td>66.7%</td></tr>
+<tr><td>Margin</td><td>$16.67 &divide; $41.67</td><td>40.0%</td></tr>
+<tr><td>Price is cost &times;</td><td>$41.67 &divide; $25</td><td>1.67&times;</td></tr>
+<tr><td>Profit per month (100 units)</td><td>$16.67 &times; 100</td><td>$1,667.00</td></tr>
+</tbody>
+</table>
+</div>
+<p>Worked backwards, the same numbers hold: a <strong>$20 cost with a 37.5% target margin</strong> needs a price of $20 &divide; (1 &minus; 0.375) = <strong>$32.00</strong>, which is a 60% markup ($12 profit on a $20 cost). And the classic trap: a <strong>$25 cost with a 40% markup</strong> sells for $25 &times; 1.40 = <strong>$35.00</strong> — but the margin is only ($35 &minus; $25) &divide; $35 = <strong>28.6%</strong>, not 40%. To keep a true 40% margin on a $25 cost you must charge $25 &divide; 0.60 = $41.67.</p>
+<p class="atp-note">Try these exact inputs in the calculator above — switch modes to check each one. These are worked examples with round numbers, not recommendations: the right margin depends on your niche, your overheads, and what your market will pay.</p>
+
+<h2>What markup gives what margin?</h2>
+<div class="atp-table-scroll" tabindex="0" role="region" aria-label="Reference table">
+<table>
+<thead><tr><th>Markup added</th><th>Margin you actually keep</th><th>Price on a $100 cost</th><th>Multiply cost by</th></tr></thead>
+<tbody>
+<tr><td>10%</td><td>9.1%</td><td>$110.00</td><td>1.10</td></tr>
+<tr><td>25%</td><td>20.0%</td><td>$125.00</td><td>1.25</td></tr>
+<tr><td>50%</td><td>33.3%</td><td>$150.00</td><td>1.50</td></tr>
+<tr><td>100%</td><td>50.0%</td><td>$200.00</td><td>2.00</td></tr>
+<tr><td>200%</td><td>66.7%</td><td>$300.00</td><td>3.00</td></tr>
+</tbody>
+</table>
+</div>
+<p class="atp-note">Read it the other way too: to keep a 50% margin you must double the cost (100% markup). These are conversions, not recommended markups.</p>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Which one should I use to set my price — markup or margin?</strong><br>Margin, because your bills are paid from the share of the price you keep, not from the share of the cost you add. Set the margin you need first, then let the calculator find the price. Markup is useful for a quick check on a supplier's price, not for setting yours.</p>
+<p><strong>What margin is normal for my kind of product?</strong><br>It varies widely: digital products often keep 70–90% after fees, handmade goods 40–60%, resold goods 20–40%. This calculator does not know your niche — use the margin your own costs and market support, and check it against your monthly overheads with our <a href="https://aitoolspay.com/tools/break-even-calculator/">Break-Even Calculator</a>.</p>
+<p><strong>Does this include marketplace fees?</strong><br>No — the cost box should include the fees you pay per unit (Etsy, Amazon, card processing) if you want the margin after fees. Our <a href="https://aitoolspay.com/tools/etsy-profit-calculator/">Etsy Profit Calculator</a> does that maths for Etsy specifically, including the 6.5% transaction fee and payment processing.</p>
+<p><strong>What if my cost changes with volume?</strong><br>Then run the calculator twice: once at your current cost, once at the bulk cost. A lower cost at the same price raises both markup and margin — that is the whole point of buying in bulk.</p>
+
+<h2>Affiliate disclosure</h2>
+<p>Some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. It never changes our prices or our verdicts. The calculator itself is free and uses only the numbers you type in.</p>
+
+<h2>Price checked</h2>
+<p><strong>Checked November 21, 2026.</strong> This tool uses only your own inputs — no vendor prices apply. The formulas are the standard definitions of markup and margin; the conversion table is re-computed from those formulas.</p>
+
+<script>
+function atpMmNum(id, fallback) {
+  var v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) || v < 0 ? fallback : v;
+}
+function atpMmMoney(n) { return '$' + n.toFixed(2); }
+function atpMmMode() {
+  var mode = document.querySelector('input[name="atp-mode"]:checked');
+  var m = mode ? mode.value : 'price';
+  document.querySelectorAll('#atp-mode label').forEach(function(l) {
+    var input = l.querySelector('input');
+    l.classList.toggle('atp-picked', input ? input.checked : false);
+  });
+  document.getElementById('atp-price-wrap').style.display = m === 'price' ? 'block' : 'none';
+  document.getElementById('atp-margin-wrap').style.display = m === 'margin' ? 'block' : 'none';
+  document.getElementById('atp-markup-wrap').style.display = m === 'markup' ? 'block' : 'none';
+}
+function atpMmCalc() {
+  var mode = document.querySelector('input[name="atp-mode"]:checked');
+  var m = mode ? mode.value : 'price';
+  var cost = atpMmNum('atp-cost', 0);
+  var units = atpMmNum('atp-units', 0);
+  var price = 0;
+  if (m === 'price') {
+    price = atpMmNum('atp-price', 0);
+  } else if (m === 'margin') {
+    var margin = atpMmNum('atp-margin', 0);
+    if (margin >= 100) {
+      price = 0;
+    } else {
+      price = cost / (1 - margin / 100);
+    }
+  } else {
+    var markup = atpMmNum('atp-markup', 0);
+    price = cost * (1 + markup / 100);
+  }
+  var priceEl = document.getElementById('atp-out-price');
+  var profitEl = document.getElementById('atp-profit');
+  var markupEl = document.getElementById('atp-out-markup');
+  var marginEl = document.getElementById('atp-out-margin');
+  var multEl = document.getElementById('atp-multiplier');
+  var monthlyEl = document.getElementById('atp-monthly');
+  var verdictEl = document.getElementById('atp-verdict');
+  if (cost <= 0) {
+    priceEl.textContent = '—';
+    profitEl.textContent = '—';
+    markupEl.textContent = '—';
+    marginEl.textContent = '—';
+    multEl.textContent = '—';
+    monthlyEl.textContent = '—';
+    verdictEl.textContent = 'Enter a cost per unit above 0 — with no cost there is no markup or margin to calculate.';
+    return;
+  }
+  if (price <= 0) {
+    priceEl.textContent = '—';
+    profitEl.textContent = '—';
+    markupEl.textContent = '—';
+    marginEl.textContent = '—';
+    multEl.textContent = '—';
+    monthlyEl.textContent = '—';
+    verdictEl.textContent = 'The price came out at 0. Check your inputs: in margin mode the target margin must be below 100%, and in price mode the selling price must be above 0.';
+    return;
+  }
+  var profit = price - cost;
+  var markupPct = profit / cost * 100;
+  var marginPct = profit / price * 100;
+  priceEl.textContent = atpMmMoney(price);
+  profitEl.textContent = atpMmMoney(profit);
+  markupEl.textContent = markupPct.toFixed(1) + '%';
+  marginEl.textContent = marginPct.toFixed(1) + '%';
+  multEl.textContent = (price / cost).toFixed(2) + 'x';
+  monthlyEl.textContent = atpMmMoney(profit * units) + ' (' + units + ' units)';
+  if (profit < 0) {
+    verdictEl.textContent = 'You are selling below cost: every sale loses ' + atpMmMoney(-profit) + '. Raise the price above ' + atpMmMoney(cost) + ' before anything else.';
+  } else if (marginPct < 20) {
+    verdictEl.textContent = 'A ' + marginPct.toFixed(1) + '% margin is thin: after rent, software, and your own time, little is left. Check whether the price can rise or the cost can fall before you scale this product.';
+  } else {
+    verdictEl.textContent = 'A ' + marginPct.toFixed(1) + '% margin keeps ' + atpMmMoney(profit) + ' of every ' + atpMmMoney(price) + ' sale. Remember the trap: a ' + markupPct.toFixed(1) + '% markup sounds bigger than a ' + marginPct.toFixed(1) + '% margin, but the margin is the number that pays your bills.';
+  }
+}
+atpMmMode();
+atpMmCalc();
+</script>
+</div>
+<div class="atp-cta"><strong>More from AI Tools That Pay:</strong> the full playbook for this tool, comparisons and more free calculators at <a href="https://aitoolspay.com/tools/markup-margin-calculator/">aitoolspay.com</a> &mdash; and the video test on <a href="https://www.youtube.com/@PayWithAITools">YouTube</a>.</div>
+</div>
+<div class="atp-foot">Free and open source (MIT) &mdash; <a href="https://aitoolspay.com/">aitoolspay.com</a> &middot; <a href="https://www.youtube.com/@PayWithAITools">YouTube</a></div>
+</body>
+</html>

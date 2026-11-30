@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Self-Employment Tax Estimator — Quarterly Taxes & Set-Aside | AI Tools That Pay</title>
+<meta name="description" content="Estimate your 2026 self-employment tax, federal income tax and quarterly payments — US freelancer rules from IRS figures, with the set-aside habit.">
+<style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;margin:0;color:#1f2937;line-height:1.65}
+.atp-bar{background:#0A1628;color:#fff;padding:14px 20px}
+.atp-bar a{color:#fff;text-decoration:none;font-weight:700}
+.atp-bar a span{color:#22C55E}
+.atp-bar .atp-nav{float:right}
+.atp-bar .atp-nav a{color:#cbd5e1;font-weight:400;margin-left:18px;font-size:14px}
+.atp-wrap{max-width:820px;margin:0 auto;padding:24px 20px 40px}
+.atp-wrap h1{font-size:28px;line-height:1.3;color:#0A1628}
+.atp-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:32px 0}
+.atp-cta a{color:#15803d}
+.atp-foot{border-top:1px solid #e2e8f0;padding:20px;text-align:center;font-size:14px;color:#6b7280}
+.atp-foot a{color:#15803d}
+@media (max-width:600px){.atp-bar .atp-nav{display:none}}
+</style>
+</head>
+<body>
+<div class="atp-bar"><a href="https://aitoolspay.com/">AI Tools <span>That Pay</span></a><span class="atp-nav"><a href="index.html">All calculators</a><a href="https://aitoolspay.com/tools/">Tool guides</a><a href="https://www.youtube.com/@PayWithAITools">YouTube</a></span></div>
+<div class="atp-wrap">
+<h1>Freelance Self-Employment Tax Estimator — Quarterly Taxes & Set-Aside</h1>
+<style>
+.atp-tool{font-family:inherit;max-width:760px;margin:0 auto}
+.atp-tool .atp-box{border:2px solid #0A1628;border-radius:12px;padding:20px;background:#fff;margin:20px 0}
+.atp-tool .atp-results{background:#0A1628;color:#fff;border-radius:12px;padding:20px;margin:20px 0}
+.atp-tool .atp-results .atp-big{font-size:2em;font-weight:700;color:#22C55E}
+.atp-tool label.atp-field{display:block;margin:14px 0;font-weight:700}
+.atp-tool label.atp-field input[type="number"]{width:100%;padding:10px;margin-top:6px;border:2px solid #0A1628;border-radius:8px;font-size:1em;box-sizing:border-box}
+.atp-tool .atp-note{font-size:.9em;color:#555;font-weight:400}
+.atp-tool .atp-plat{display:flex;flex-wrap:wrap;gap:8px}
+.atp-tool .atp-plat label{border:2px solid #0A1628;border-radius:999px;padding:8px 14px;cursor:pointer}
+.atp-tool .atp-plat input{accent-color:#22C55E}
+.atp-tool .atp-plat label.atp-picked{background:#22C55E;border-color:#22C55E}
+.atp-tool .atp-email{border-color:#22C55E}
+.atp-tool table{width:100%;border-collapse:collapse;margin:16px 0}
+.atp-tool th,.atp-tool td{border:1px solid #ddd;padding:8px;text-align:left}
+.atp-tool th{background:#0A1628;color:#fff}
+</style>
+<div class="atp-tool">
+<p><strong>TL;DR: Enter your annual freelance profit and filing status — see your self-employment tax, federal income tax estimate, quarterly payment, and how much to set aside from every payment. US rules for 2026, from IRS figures.</strong></p>
+<p><strong>Price checked:</strong> November 21, 2026. This tool is free and uses only the numbers you type in. All tax figures are 2026 US federal rules from IRS Revenue Procedure 2025-32 (brackets and standard deduction) and the Social Security Administration (wage base $184,500). State tax uses the rate you enter. This is an estimate for planning, not tax advice.</p>
+
+<h2>How much tax does a freelancer really owe?</h2>
+<p>No employer withholds tax from freelance income, so the bill arrives all at once — and for many first-year freelancers it is the first nasty surprise of self-employment. In the US you pay two taxes on freelance profit: <strong>self-employment tax of 15.3%</strong> (Social Security + Medicare) on 92.35% of your net profit, <strong>plus federal income tax</strong> at the 2026 brackets. The habit that keeps the bill from hurting is to set aside 25–30% of every payment the day you are paid. This calculator shows the exact estimate behind that habit. Every figure is an estimate based on your inputs and the stated assumptions — your real bill depends on deductions, credits, and your state.</p>
+
+<div class="atp-box">
+<label class="atp-field">Annual net profit ($)
+<input type="number" id="atp-profit" value="80000" min="0" step="1000" oninput="atpTaxCalc()">
+<span class="atp-note">Gross freelance income minus deductible business expenses — the profit on Schedule C, not your total billings.</span></label>
+<p><strong>Filing status</strong></p>
+<div class="atp-plat" id="atp-status">
+<label><input type="radio" name="atp-status" value="single" checked onchange="atpTaxCalc()"> Single</label>
+<label><input type="radio" name="atp-status" value="joint" onchange="atpTaxCalc()"> Married filing jointly</label>
+</div>
+<label class="atp-field">State income tax rate (%, optional)
+<input type="number" id="atp-state" value="0" min="0" max="15" step="0.5" oninput="atpTaxCalc()">
+<span class="atp-note">A flat rate for your state, applied to adjusted gross income as a rough estimate. Leave it at 0 if your state has no income tax or you only want the federal figure.</span></label>
+</div>
+
+<div class="atp-results" aria-live="polite">
+<p>Self-employment tax: <span class="atp-big" id="atp-se">—</span></p>
+<p>Federal income tax (estimate): <strong id="atp-fed">—</strong></p>
+<p>State income tax (estimate): <strong id="atp-state-tax">—</strong></p>
+<p>Total tax for the year: <span class="atp-big" id="atp-total">—</span></p>
+<p>Effective tax rate: <strong id="atp-eff">—</strong></p>
+<p>Quarterly estimated payment: <span class="atp-big" id="atp-quarter">—</span></p>
+<p>Set aside from every payment: <strong id="atp-setaside">—</strong></p>
+<p id="atp-detail"></p>
+</div>
+
+<div class="atp-box atp-email">
+<h2>Get the free prompt pack + new tools by email</h2>
+<p>Join the free email list — the full prompt pack for this tool, plus every new tool and playbook we publish. No spam, unsubscribe anytime.</p>
+</div>
+
+<h2>How is the estimate calculated?</h2>
+<p>The formula, step by step — the calculator shows the same steps for your own numbers:</p>
+<ol>
+<li><strong>Net earnings</strong> = net profit &times; 92.35%. The IRS taxes 92.35% of your profit for self-employment tax, not the full 100%.</li>
+<li><strong>Self-employment tax</strong> = 12.4% Social Security on net earnings up to the 2026 wage base of $184,500, plus 2.9% Medicare on all net earnings, plus 0.9% additional Medicare tax on net earnings above $200,000 (single) or $250,000 (married filing jointly).</li>
+<li><strong>Half of the self-employment tax is deductible</strong> from your income: adjusted gross income = net profit &minus; half the self-employment tax.</li>
+<li><strong>Taxable income</strong> = adjusted gross income &minus; the 2026 standard deduction ($16,100 single, $32,200 married filing jointly).</li>
+<li><strong>Federal income tax</strong> = taxable income run through the 2026 brackets (10%, 12%, 22%, 24%, 32%, 35%, 37%).</li>
+<li><strong>State tax</strong> = your state rate &times; adjusted gross income — a rough estimate, since real state tax uses its own brackets and deductions.</li>
+<li><strong>Quarterly payment</strong> = total tax &divide; 4. <strong>Set aside per $1,000 earned</strong> = total tax &divide; net profit &times; $1,000.</li>
+</ol>
+
+<h2>Can you show one worked example?</h2>
+<p>Yes — a single filer with <strong>$80,000 of net profit</strong> in 2026 and no state income tax:</p>
+<table>
+<thead><tr><th>Step</th><th>Maths</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Net earnings</td><td>$80,000 &times; 92.35%</td><td>$73,880.00</td></tr>
+<tr><td>Social Security (12.4%)</td><td>$73,880.00 &times; 12.4%</td><td>$9,161.12</td></tr>
+<tr><td>Medicare (2.9%)</td><td>$73,880.00 &times; 2.9%</td><td>$2,142.52</td></tr>
+<tr><td><strong>Self-employment tax</strong></td><td>$9,161.12 + $2,142.52</td><td><strong>$11,303.64</strong></td></tr>
+<tr><td>Adjusted gross income</td><td>$80,000 &minus; $5,651.82 (half the SE tax)</td><td>$74,348.18</td></tr>
+<tr><td>Taxable income</td><td>$74,348.18 &minus; $16,100 standard deduction</td><td>$58,248.18</td></tr>
+<tr><td>Federal income tax</td><td>10% to $12,400, 12% to $50,400, 22% above</td><td>$7,526.60</td></tr>
+<tr><td><strong>Total federal tax</strong></td><td>$11,303.64 + $7,526.60</td><td><strong>$18,830.24</strong></td></tr>
+<tr><td>Effective rate</td><td>$18,830.24 &divide; $80,000</td><td>23.5%</td></tr>
+<tr><td>Quarterly payment</td><td>$18,830.24 &divide; 4</td><td><strong>$4,707.56</strong></td></tr>
+<tr><td>Set aside per $1,000 earned</td><td>$18,830.24 &divide; 80</td><td>$235.38</td></tr>
+</tbody>
+</table>
+<p class="atp-note">Try these exact inputs in the calculator above — the results match this table. This is a worked example with round numbers, not a promise: your real bill depends on deductions and credits this estimate does not include.</p>
+
+<h2>When are the quarterly payments due?</h2>
+<p>For the 2026 tax year, estimated payments are due <strong>April 15, 2026; June 15, 2026; September 15, 2026; and January 15, 2027</strong>. The IRS generally requires quarterly payments if you expect to owe $1,000 or more in federal tax for the year. Missing a payment can trigger an underpayment penalty — even if you pay in full by April 15. Pay online at IRS Direct Pay (irs.gov/payments) or by mail with Form 1040-ES.</p>
+
+<h2>What does this estimate leave out?</h2>
+<ul>
+<li><strong>The 20% qualified business income (QBI) deduction.</strong> Many sole proprietors can deduct up to 20% of business income from federal income tax — it lowers income tax, not self-employment tax. Your real bill may be lower than this estimate.</li>
+<li><strong>Other deductions and credits.</strong> Retirement contributions (SEP IRA, solo 401(k)), the self-employed health insurance deduction, the child tax credit, and itemized deductions are all excluded — the estimate uses the standard deduction only.</li>
+<li><strong>State tax detail.</strong> The state figure is a flat rate on adjusted gross income. Real state tax has its own brackets, deductions, and rules.</li>
+<li><strong>Income outside freelancing.</strong> W-2 wages, a spouse's income, and other income change your brackets — this calculator assumes freelance profit is your only income.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<p><strong>How much should I set aside from every payment?</strong><br>The common rule is 25–30% of every freelance payment, moved to a separate account the day you are paid. This calculator gives you your exact percentage: on $80,000 of profit it is about 23.5% federal, more if your state taxes income. If the set-aside turns out to be more than you owe, the extra is yours — a refund is far better than a bill you cannot pay.</p>
+<p><strong>Do I owe tax if I earned less than $400?</strong><br>Self-employment tax applies once net earnings from self-employment reach $400 for the year. Below that, no self-employment tax is due — but income tax rules still apply to your total income.</p>
+<p><strong>Why is the Social Security part capped?</strong><br>Social Security tax applies only to the first $184,500 of net earnings in 2026 (the SSA wage base). Medicare has no cap. So on very high profits the effective self-employment rate falls — the calculator applies the cap automatically.</p>
+<p><strong>Is this tax advice?</strong><br>No. This is a planning estimate from published 2026 IRS and SSA figures. Tax law has edge cases this tool does not cover. For a real filing decision, check IRS Publication 334 and Form 1040-ES, or talk to a tax professional.</p>
+
+<h2>Affiliate disclosure</h2>
+<p>Some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. It never changes our prices or our verdicts. The calculator itself is free and uses only the numbers you type in.</p>
+
+<h2>Price checked</h2>
+<p><strong>Checked November 21, 2026.</strong> Sources: IRS Revenue Procedure 2025-32 (2026 brackets and standard deduction), Social Security Administration (2026 wage base $184,500; additional Medicare tax thresholds $200,000 single / $250,000 joint), IRS Form 1040-ES (quarterly due dates and the $1,000 threshold). Figures change every year — re-check before you rely on them for a new tax year.</p>
+
+<script>
+function atpTaxNum(id, fallback) {
+  var v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) || v < 0 ? fallback : v;
+}
+function atpTaxMoney(n) { return '$' + n.toFixed(2); }
+function atpTaxFed(taxable, brackets) {
+  var tax = 0;
+  var prev = 0;
+  for (var i = 0; i < brackets.length; i++) {
+    var cap = brackets[i][0];
+    var rate = brackets[i][1];
+    if (taxable <= prev) { break; }
+    var inBand = Math.min(taxable, cap) - prev;
+    tax += inBand * rate;
+    prev = cap;
+  }
+  return tax;
+}
+function atpTaxCalc() {
+  document.querySelectorAll('#atp-status label').forEach(function(l) {
+    var input = l.querySelector('input');
+    l.classList.toggle('atp-picked', input ? input.checked : false);
+  });
+  var profit = atpTaxNum('atp-profit', 0);
+  var stateRate = atpTaxNum('atp-state', 0);
+  var joint = document.querySelector('input[name="atp-status"]:checked');
+  var isJoint = joint ? joint.value === 'joint' : false;
+  var stdDed = isJoint ? 32200 : 16100;
+  var addMedThreshold = isJoint ? 250000 : 200000;
+  var singleBrackets = [[12400,0.10],[50400,0.12],[105700,0.22],[201775,0.24],[256225,0.32],[640600,0.35],[999999999,0.37]];
+  var jointBrackets = [[24800,0.10],[100800,0.12],[211400,0.22],[403550,0.24],[512450,0.32],[768700,0.35],[999999999,0.37]];
+  var brackets = isJoint ? jointBrackets : singleBrackets;
+  var seEl = document.getElementById('atp-se');
+  var fedEl = document.getElementById('atp-fed');
+  var stateEl = document.getElementById('atp-state-tax');
+  var totalEl = document.getElementById('atp-total');
+  var effEl = document.getElementById('atp-eff');
+  var quarterEl = document.getElementById('atp-quarter');
+  var setEl = document.getElementById('atp-setaside');
+  var detailEl = document.getElementById('atp-detail');
+  if (profit <= 0) {
+    seEl.textContent = '—';
+    fedEl.textContent = '—';
+    stateEl.textContent = '—';
+    totalEl.textContent = '—';
+    effEl.textContent = '—';
+    quarterEl.textContent = '—';
+    setEl.textContent = '—';
+    detailEl.textContent = 'Enter your annual net profit above 0 — with no profit there is no tax to estimate.';
+    return;
+  }
+  var netEarn = profit * 0.9235;
+  var ssBase = Math.min(netEarn, 184500);
+  var ss = ssBase * 0.124;
+  var med = netEarn * 0.029;
+  var addMed = 0;
+  if (netEarn > addMedThreshold) { addMed = (netEarn - addMedThreshold) * 0.009; }
+  var seTax = ss + med + addMed;
+  var agi = profit - seTax / 2;
+  var taxable = Math.max(agi - stdDed, 0);
+  var fedTax = atpTaxFed(taxable, brackets);
+  var stateTax = agi * stateRate / 100;
+  var total = seTax + fedTax + stateTax;
+  var eff = total / profit * 100;
+  seEl.textContent = atpTaxMoney(seTax);
+  fedEl.textContent = atpTaxMoney(fedTax);
+  stateEl.textContent = atpTaxMoney(stateTax);
+  totalEl.textContent = atpTaxMoney(total);
+  effEl.textContent = eff.toFixed(1) + '% of net profit';
+  quarterEl.textContent = atpTaxMoney(total / 4) + ' per quarter';
+  setEl.textContent = atpTaxMoney(total / profit * 1000) + ' per $1,000 earned';
+  detailEl.textContent = 'Net earnings (92.35% of profit): ' + atpTaxMoney(netEarn) + '. Social Security (12.4% to $184,500): ' + atpTaxMoney(ss) + '. Medicare (2.9%): ' + atpTaxMoney(med) + '. Additional Medicare (0.9% above $' + addMedThreshold.toLocaleString('en-US') + '): ' + atpTaxMoney(addMed) + '. Half of SE tax deductible: ' + atpTaxMoney(seTax / 2) + '. Taxable income after the $' + stdDed.toLocaleString('en-US') + ' standard deduction: ' + atpTaxMoney(taxable) + '. Take-home after all tax: ' + atpTaxMoney(profit - total) + '. This estimate excludes the 20% QBI deduction — your real bill may be lower.';
+}
+atpTaxCalc();
+</script>
+</div>
+<div class="atp-cta"><strong>More from AI Tools That Pay:</strong> the full playbook for this tool, comparisons and more free calculators at <a href="https://aitoolspay.com/tools/self-employment-tax-calculator/">aitoolspay.com</a> &mdash; and the video test on <a href="https://www.youtube.com/@PayWithAITools">YouTube</a>.</div>
+</div>
+<div class="atp-foot">Free and open source (MIT) &mdash; <a href="https://aitoolspay.com/">aitoolspay.com</a> &middot; <a href="https://www.youtube.com/@PayWithAITools">YouTube</a></div>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upwork Fee Calculator — What You Keep After the Service Fee | AI Tools That Pay</title>
+<meta name="description" content="Upwork's fee is no longer flat 10%: since May 2025 it is 0-15% per contract. See your take-home, withdrawal cost and what to charge.">
+<style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;margin:0;color:#1f2937;line-height:1.65}
+.atp-bar{background:#0A1628;color:#fff;padding:14px 20px}
+.atp-bar a{color:#fff;text-decoration:none;font-weight:700}
+.atp-bar a span{color:#22C55E}
+.atp-bar .atp-nav{float:right}
+.atp-bar .atp-nav a{color:#cbd5e1;font-weight:400;margin-left:18px;font-size:14px}
+.atp-wrap{max-width:820px;margin:0 auto;padding:24px 20px 40px}
+.atp-wrap h1{font-size:28px;line-height:1.3;color:#0A1628}
+.atp-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:32px 0}
+.atp-cta a{color:#15803d}
+.atp-foot{border-top:1px solid #e2e8f0;padding:20px;text-align:center;font-size:14px;color:#6b7280}
+.atp-foot a{color:#15803d}
+@media (max-width:600px){.atp-bar .atp-nav{display:none}}
+</style>
+</head>
+<body>
+<div class="atp-bar"><a href="https://aitoolspay.com/">AI Tools <span>That Pay</span></a><span class="atp-nav"><a href="index.html">All calculators</a><a href="https://aitoolspay.com/tools/">Tool guides</a><a href="https://www.youtube.com/@PayWithAITools">YouTube</a></span></div>
+<div class="atp-wrap">
+<h1>Upwork Fee Calculator — What You Keep After the Service Fee</h1>
+<style>
+.atp-tool{font-family:inherit;max-width:760px;margin:0 auto}
+.atp-tool .atp-box{border:2px solid #0A1628;border-radius:12px;padding:20px;background:#fff;margin:20px 0}
+.atp-tool .atp-results{background:#0A1628;color:#fff;border-radius:12px;padding:20px;margin:20px 0}
+.atp-tool .atp-results .atp-big{font-size:2em;font-weight:700;color:#22C55E}
+.atp-tool label.atp-field{display:block;margin:14px 0;font-weight:700}
+.atp-tool label.atp-field input[type="number"]{width:100%;padding:10px;margin-top:6px;border:2px solid #0A1628;border-radius:8px;font-size:1em;box-sizing:border-box}
+.atp-tool .atp-note{font-size:.9em;color:#555;font-weight:400}
+.atp-tool .atp-plat{display:flex;flex-wrap:wrap;gap:8px}
+.atp-tool .atp-plat label{border:2px solid #0A1628;border-radius:999px;padding:8px 14px;cursor:pointer}
+.atp-tool .atp-plat input{accent-color:#22C55E}
+.atp-tool .atp-plat label.atp-picked{background:#22C55E;border-color:#22C55E}
+.atp-tool .atp-email{border-color:#22C55E}
+.atp-tool table{width:100%;border-collapse:collapse;margin:16px 0}
+.atp-tool th,.atp-tool td{border:1px solid #ddd;padding:8px;text-align:left}
+.atp-tool th{background:#0A1628;color:#fff}
+</style>
+<div class="atp-tool">
+<p><strong>TL;DR: Upwork's freelancer fee is no longer a flat 10% — since May 2025 every new contract gets its own rate from 0% to 15%. Enter your contract rate and see exactly what you keep, what the client pays, and what to charge to keep your target.</strong></p>
+<p><strong>Price checked:</strong> November 21, 2026. Fee rules from Upwork's own terms as reported in its 10-Q filing (November 2, 2026) and Upwork Help: variable freelancer service fee 0–15% per contract on new contracts since May 2025, 10% flat on contracts formed before May 2025, 5% client marketplace fee, Connects $0.15 each, withdrawal fees as listed below. Your exact fee is shown on your own proposal or offer — copy it from there.</p>
+
+<h2>How much does Upwork actually take?</h2>
+<p>Most fee calculators still say "Upwork takes 10%" — and since May 2025 that answer is wrong. Upwork now sets a <strong>freelancer service fee between 0% and 15% on every new contract</strong>, shown on the proposal or offer before you accept it, and fixed for the life of that contract. Contracts formed before May 2025 keep the old flat 10%. On top of the service fee there are Connects ($0.15 each to apply), a withdrawal fee depending on how you get paid, and a separate 5% marketplace fee your client pays. This calculator puts all four on one line so you can see what a contract is really worth before you accept it. Every figure is an estimate from the fee rules above — your contract's own rate is the one that counts.</p>
+
+<div class="atp-box">
+<label class="atp-field">Amount billed to the client ($)
+<input type="number" id="atp-billed" value="1000" min="0" step="10" oninput="atpUpCalc()">
+<span class="atp-note">Fixed price, or hourly rate &times; hours. For the example below: 80 hours at $50 = $4,000.</span></label>
+<label class="atp-field">Service fee on this contract (%)
+<input type="number" id="atp-fee" value="10" min="0" max="15" step="0.5" oninput="atpUpCalc()">
+<span class="atp-note">Copy the rate from your proposal or offer (0–15%). Contracts formed before May 2025: 10%. The default of 10% is only an example — a new contract can be anywhere in the range.</span></label>
+<label class="atp-field">Connects spent applying (number)
+<input type="number" id="atp-connects" value="0" min="0" step="1" oninput="atpUpCalc()">
+<span class="atp-note">Connects cost $0.15 each. A typical proposal costs 10–16 Connects ($1.50–$2.40).</span></label>
+<p><strong>How do you withdraw?</strong></p>
+<div class="atp-plat" id="atp-withdraw">
+<label><input type="radio" name="atp-withdraw" value="0" data-name="Direct to US bank (ACH, US tax address)" checked onchange="atpUpCalc()"> US bank ACH — free</label>
+<label><input type="radio" name="atp-withdraw" value="0.99" data-name="Direct to local bank" onchange="atpUpCalc()"> Local bank — $0.99</label>
+<label><input type="radio" name="atp-withdraw" value="2" data-name="PayPal or Payoneer" onchange="atpUpCalc()"> PayPal / Payoneer — $2.00</label>
+<label><input type="radio" name="atp-withdraw" value="2.99" data-name="Direct to US bank (non-US tax address)" onchange="atpUpCalc()"> US bank, non-US address — $2.99</label>
+</div>
+<p class="atp-note">Withdrawal fees are per transfer, so moving several payments at once costs the fee once. Rates are for a freelancer with a US tax address unless stated.</p>
+<label class="atp-field">Take-home target ($) — what you want to keep
+<input type="number" id="atp-target" value="900" min="0" step="10" oninput="atpUpCalc()">
+<span class="atp-note">The calculator works backwards: this is the amount you need to bill to keep.</span></label>
+</div>
+
+<div class="atp-results" aria-live="polite">
+<p>You take home: <span class="atp-big" id="atp-keep">—</span></p>
+<p>Upwork service fee: <strong id="atp-fee-amt">—</strong></p>
+<p>Connects cost: <strong id="atp-connects-amt">—</strong></p>
+<p>Withdrawal fee: <strong id="atp-withdraw-amt">—</strong></p>
+<p>You keep per $100 billed: <strong id="atp-per100">—</strong></p>
+<p>Your client pays: <strong id="atp-client">—</strong></p>
+<p>To keep your target, bill: <span class="atp-big" id="atp-bill">—</span></p>
+<p id="atp-detail"></p>
+</div>
+
+<div class="atp-box atp-email">
+<h2>Get the free prompt pack + new tools by email</h2>
+<p>Join the free email list — the full prompt pack for this tool, plus every new tool and playbook we publish. No spam, unsubscribe anytime.</p>
+</div>
+
+<h2>How is the take-home calculated?</h2>
+<p>The formula, step by step:</p>
+<ol>
+<li><strong>Service fee</strong> = amount billed &times; your contract's fee %. The fee applies to everything you bill: hourly, fixed-price, bonuses, and expenses.</li>
+<li><strong>Connects cost</strong> = Connects spent &times; $0.15.</li>
+<li><strong>Take-home</strong> = amount billed &minus; service fee &minus; Connects cost &minus; withdrawal fee.</li>
+<li><strong>Client pays</strong> = amount billed &times; 1.05 (the 5% client marketplace fee). On a new contract's first payment the client also pays a one-time contract initiation fee of $0.99 to $14.99 — that is the client's cost, not yours, so it is not in the maths above.</li>
+<li><strong>Bill to keep a target</strong> = (target + Connects cost + withdrawal fee) &divide; (1 &minus; fee %). If you want to keep $900 at a 10% fee with no other costs, bill $900 &divide; 0.90 = $1,000.</li>
+</ol>
+
+<h2>Can you show one worked example?</h2>
+<p>Yes — a <strong>$1,000 fixed-price contract at a 10% fee</strong>, withdrawn free to a US bank, no Connects counted:</p>
+<table>
+<thead><tr><th>Step</th><th>Maths</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Amount billed</td><td>Fixed price</td><td>$1,000.00</td></tr>
+<tr><td>Service fee (10%)</td><td>$1,000 &times; 10%</td><td>$100.00</td></tr>
+<tr><td>Connects cost</td><td>0 &times; $0.15</td><td>$0.00</td></tr>
+<tr><td>Withdrawal fee</td><td>US bank ACH</td><td>$0.00</td></tr>
+<tr><td><strong>You take home</strong></td><td>$1,000 &minus; $100</td><td><strong>$900.00</strong></td></tr>
+<tr><td>You keep per $100 billed</td><td>$900 &divide; 10</td><td>$90.00</td></tr>
+<tr><td>Your client pays</td><td>$1,000 &times; 1.05</td><td>$1,050.00</td></tr>
+</tbody>
+</table>
+<p>A second check, hourly work: <strong>80 hours at $50 = $4,000 billed, 15% fee, PayPal withdrawal ($2.00), 10 Connects ($1.50)</strong> — service fee $600.00, take-home $4,000 &minus; $600 &minus; $2.00 &minus; $1.50 = <strong>$3,396.50</strong>. At 15% the same 80 hours pay $300 less than at 10% — that is why the rate on your offer matters more than the headline rate.</p>
+<p class="atp-note">Try these exact inputs in the calculator above — the results match. These are worked examples with the stated fee rates, not promises: your contract's own rate is the one that counts.</p>
+
+<h2>What changed in May 2025?</h2>
+<p>Upwork replaced its old sliding scale (20%, then 10%, then 5% as a client relationship grew) with a per-contract fee. From May 2025 every new contract gets its own freelancer service fee somewhere between 0% and 15%, set by Upwork based on project type, job availability, and client demand, disclosed on the offer before you accept, and fixed while the contract runs. Upwork does not publish a table of rates by job category, so the only reliable figure for your job is the rate shown on your own proposal. Contracts formed before May 2025 keep the flat 10%.</p>
+
+<h2>Frequently asked questions</h2>
+<p><strong>What rate should I enter if I do not have a contract yet?</strong><br>Use 10% as a planning figure — it is the old flat rate and the middle of the range — but treat the result as a rough estimate. Before you accept any real contract, replace it with the rate on the offer: at 15% you keep $50 less per $1,000 than at 10%.</p>
+<p><strong>Does the fee apply to bonuses?</strong><br>Yes. Upwork's help centre says bonuses are charged the same freelancer service fee as other payments.</p>
+<p><strong>What about Direct Contracts?</strong><br>Direct Contracts — clients you bring to Upwork yourself — carry their own lower rates, separate from the 0–15% range above. Check the rate on your Direct Contract offer and enter it in the calculator.</p>
+<p><strong>Does this include income tax?</strong><br>No. Income tax on what you take home is yours to handle. Use our <a href="https://aitoolspay.com/tools/self-employment-tax-calculator/">Self-Employment Tax Estimator</a> to work out the tax on the take-home figure, and set aside 25–30% of every payment.</p>
+<p><strong>How do I keep more per hour?</strong><br>Raise the rate: to keep $45 an hour at a 10% fee, charge $50 ($45 &divide; 0.90). The calculator's "bill to keep your target" line does this maths for any rate. Our <a href="https://aitoolspay.com/tools/freelance-rate-calculator/">Freelance Rate Calculator</a> works out the rate your income goal actually needs, and our <a href="https://aitoolspay.com/strategies/upwork-ai-tools/">Upwork playbook page</a> covers writing proposals that win at that rate.</p>
+
+<h2>Affiliate disclosure</h2>
+<p>Some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. It never changes our prices or our verdicts. The calculator itself is free and uses only the numbers you type in.</p>
+
+<h2>Price checked</h2>
+<p><strong>Checked November 21, 2026.</strong> Sources: Upwork's fee terms as reported in its 10-Q filing (November 2, 2026) and Upwork Help — variable freelancer service fee 0–15% per contract since May 2025, 10% flat on older contracts, 5% client marketplace fee, Connects $0.15 each, withdrawal fees per the options above. Upwork changes fees without much notice — always confirm the rate on your own offer.</p>
+
+<script>
+function atpUpNum(id, fallback) {
+  var v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) || v < 0 ? fallback : v;
+}
+function atpUpMoney(n) { return '$' + n.toFixed(2); }
+function atpUpCalc() {
+  document.querySelectorAll('#atp-withdraw label').forEach(function(l) {
+    var input = l.querySelector('input');
+    l.classList.toggle('atp-picked', input ? input.checked : false);
+  });
+  var billed = atpUpNum('atp-billed', 0);
+  var feePct = atpUpNum('atp-fee', 0);
+  var connects = atpUpNum('atp-connects', 0);
+  var target = atpUpNum('atp-target', 0);
+  var wd = document.querySelector('input[name="atp-withdraw"]:checked');
+  var wdFee = wd ? parseFloat(wd.value) : 0;
+  var wdName = wd ? wd.getAttribute('data-name') : '—';
+  var feeAmt = billed * feePct / 100;
+  var connCost = connects * 0.15;
+  var keep = billed - feeAmt - connCost - wdFee;
+  var per100 = billed > 0 ? keep / billed * 100 : 0;
+  var clientPays = billed * 1.05;
+  var billForTarget = (target + connCost + wdFee) / (1 - feePct / 100);
+  document.getElementById('atp-keep').textContent = atpUpMoney(keep);
+  document.getElementById('atp-fee-amt').textContent = atpUpMoney(feeAmt) + ' (' + feePct + '% of billed)';
+  document.getElementById('atp-connects-amt').textContent = atpUpMoney(connCost) + ' (' + connects + ' Connects at $0.15)';
+  document.getElementById('atp-withdraw-amt').textContent = atpUpMoney(wdFee) + ' — ' + wdName;
+  document.getElementById('atp-per100').textContent = atpUpMoney(per100);
+  document.getElementById('atp-client').textContent = atpUpMoney(clientPays) + ' (billed + 5% marketplace fee)';
+  var billEl = document.getElementById('atp-bill');
+  var detailEl = document.getElementById('atp-detail');
+  if (feePct >= 100) {
+    billEl.textContent = '—';
+    detailEl.textContent = 'The service fee cannot be 100% or more — at 100% nothing is left to keep, so no bill amount can reach your target.';
+    return;
+  }
+  billEl.textContent = atpUpMoney(billForTarget);
+  detailEl.textContent = 'Total fees on this contract: ' + atpUpMoney(feeAmt + connCost + wdFee) + ' (' + (billed > 0 ? ((feeAmt + connCost + wdFee) / billed * 100).toFixed(1) : '0.0') + '% of billed). Upwork collects about ' + atpUpMoney(feeAmt + billed * 0.05) + ' across both sides on this contract (your service fee plus the client marketplace fee). Remember: the rate on your own offer is the one that counts — a new contract can be anywhere from 0% to 15%.';
+}
+atpUpCalc();
+</script>
+</div>
+<div class="atp-cta"><strong>More from AI Tools That Pay:</strong> the full playbook for this tool, comparisons and more free calculators at <a href="https://aitoolspay.com/tools/upwork-fee-calculator/">aitoolspay.com</a> &mdash; and the video test on <a href="https://www.youtube.com/@PayWithAITools">YouTube</a>.</div>
+</div>
+<div class="atp-foot">Free and open source (MIT) &mdash; <a href="https://aitoolspay.com/">aitoolspay.com</a> &middot; <a href="https://www.youtube.com/@PayWithAITools">YouTube</a></div>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Business Automation ROI Calculator — Hours and Money Saved | AI Tools That Pay</title>
+<meta name="description" content="Estimate what three simple automations could save your small business: hours per month, money per month, tool cost, and net saving — all as estimates.">
+<style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;margin:0;color:#1f2937;line-height:1.65}
+.atp-bar{background:#0A1628;color:#fff;padding:14px 20px}
+.atp-bar a{color:#fff;text-decoration:none;font-weight:700}
+.atp-bar a span{color:#22C55E}
+.atp-bar .atp-nav{float:right}
+.atp-bar .atp-nav a{color:#cbd5e1;font-weight:400;margin-left:18px;font-size:14px}
+.atp-wrap{max-width:820px;margin:0 auto;padding:24px 20px 40px}
+.atp-wrap h1{font-size:28px;line-height:1.3;color:#0A1628}
+.atp-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:32px 0}
+.atp-cta a{color:#15803d}
+.atp-foot{border-top:1px solid #e2e8f0;padding:20px;text-align:center;font-size:14px;color:#6b7280}
+.atp-foot a{color:#15803d}
+@media (max-width:600px){.atp-bar .atp-nav{display:none}}
+</style>
+</head>
+<body>
+<div class="atp-bar"><a href="https://aitoolspay.com/">AI Tools <span>That Pay</span></a><span class="atp-nav"><a href="index.html">All calculators</a><a href="https://aitoolspay.com/tools/">Tool guides</a><a href="https://www.youtube.com/@PayWithAITools">YouTube</a></span></div>
+<div class="atp-wrap">
+<h1>Small Business Automation ROI Calculator — Hours and Money Saved</h1>
+<style>
+.atp-tool{font-family:inherit;max-width:760px;margin:0 auto}
+.atp-tool .atp-box{border:2px solid #0A1628;border-radius:12px;padding:20px;background:#fff;margin:20px 0}
+.atp-tool .atp-results{background:#0A1628;color:#fff;border-radius:12px;padding:20px;margin:20px 0}
+.atp-tool .atp-results .atp-big{font-size:2em;font-weight:700;color:#22C55E}
+.atp-tool label.atp-field{display:block;margin:14px 0;font-weight:700}
+.atp-tool label.atp-field input[type="number"],.atp-tool label.atp-field input[type="range"]{width:100%;padding:10px;margin-top:6px;border:2px solid #0A1628;border-radius:8px;font-size:1em;box-sizing:border-box}
+.atp-tool .atp-note{font-size:.9em;color:#555;font-weight:400}
+.atp-tool .atp-check{display:block;margin:10px 0;cursor:pointer}
+.atp-tool .atp-check input{accent-color:#22C55E;width:18px;height:18px}
+.atp-tool .atp-plat{display:flex;flex-wrap:wrap;gap:8px}
+.atp-tool .atp-plat label{border:2px solid #0A1628;border-radius:999px;padding:8px 14px;cursor:pointer}
+.atp-tool .atp-plat input{accent-color:#22C55E}
+.atp-tool .atp-plat label.atp-picked{background:#22C55E;border-color:#22C55E}
+.atp-tool table{width:100%;border-collapse:collapse;margin:16px 0}
+.atp-tool th,.atp-tool td{border:1px solid #ddd;padding:8px;text-align:left}
+.atp-tool th{background:#0A1628;color:#fff}
+</style>
+<div class="atp-tool">
+<p><strong>TL;DR: Enter your weekly admin hours and hourly cost, tick the automations you want, and see an estimated monthly time and money saving — minus the tool cost. Every number here is an estimate, never a measured result.</strong></p>
+<p><strong>Price checked:</strong> November 21, 2026. Automation tool prices below (Make Free $0, Core $12/month billed annually, Pro $21/month billed annually; Zapier Free $0, Professional $19.99/month billed annually; n8n Cloud Starter &euro;20/month billed annually) were verified against official pricing pages and our workspace verification notes dated November 20, 2026. Re-check before you buy — prices change and vary by country.</p>
+
+<div class="atp-workspace">
+<div class="atp-box">
+<label class="atp-field">Hours per week spent on routine admin tasks
+<input type="number" id="atp-hours" value="10" min="0" step="0.5" oninput="atpCalc()">
+<span class="atp-note">Count only routine admin — enquiries, invoices, FAQ replies — not all your work.</span></label>
+<label class="atp-field">Hourly cost ($ per hour)
+<input type="number" id="atp-rate" value="25" min="0" step="1" oninput="atpCalc()">
+<span class="atp-note">Your hourly rate, or what an hour of staff time costs you.</span></label>
+<p><strong>Which automations do you want?</strong> <span class="atp-note">The three automations from Video 05. They address routine admin work, not all admin work.</span></p>
+<label class="atp-check"><input type="checkbox" id="atp-auto1" checked onchange="atpCalc()"> <strong>Enquiry auto-reply</strong> — every new enquiry gets an instant, useful reply, day or night.</label>
+<label class="atp-check"><input type="checkbox" id="atp-auto2" checked onchange="atpCalc()"> <strong>Invoice chasing at 7, 14, and 30 days</strong> — polite reminders go out automatically; a human steps in on day 30.</label>
+<label class="atp-check"><input type="checkbox" id="atp-auto3" checked onchange="atpCalc()"> <strong>AI-drafted FAQ replies with human approval</strong> — the AI drafts the reply, a human approves it before it is sent.</label>
+<label class="atp-field">Estimated share of routine admin time these automations remove: <span id="atp-pct-label">30%</span>
+<input type="range" id="atp-pct" value="30" min="5" max="80" step="5" oninput="atpPctLabel(); atpCalc()">
+<span class="atp-note">Default estimate: 30%. This is an adjustable guess, not a measured figure. If you tick fewer automations, the estimate scales down — each automation is estimated to contribute one third of the total. Change the slider to match your own judgement; real results vary widely.</span></label>
+<p><strong>Which platform runs it?</strong></p>
+<div class="atp-plat" id="atp-platforms">
+<label><input type="radio" name="atp-platform" value="0" data-name="Make Free" checked onchange="atpCalc()"> Make Free — $0</label>
+<label><input type="radio" name="atp-platform" value="12" data-name="Make Core" onchange="atpCalc()"> Make Core — $12/month (annual billing)</label>
+<label><input type="radio" name="atp-platform" value="21" data-name="Make Pro" onchange="atpCalc()"> Make Pro — $21/month (annual billing)</label>
+<label><input type="radio" name="atp-platform" value="0" data-name="Zapier Free" onchange="atpCalc()"> Zapier Free — $0</label>
+<label><input type="radio" name="atp-platform" value="19.99" data-name="Zapier Professional" onchange="atpCalc()"> Zapier Professional — $19.99/month (annual billing)</label>
+<label><input type="radio" name="atp-platform" value="20" data-name="n8n Cloud Starter" onchange="atpCalc()"> n8n Cloud Starter — &euro;20/month (annual billing)</label>
+</div>
+<p class="atp-note">n8n lists its price in euros (&euro;20/month billed annually); the calculator treats it as about $20. Your card may charge a slightly different amount depending on the exchange rate.</p>
+</div>
+
+<div class="atp-results" aria-live="polite">
+<p>Estimated hours saved per month: <span class="atp-big" id="atp-hours-saved">—</span></p>
+<p>Estimated money saved per month: <span class="atp-big" id="atp-money-saved">—</span></p>
+<p>Tool cost (<span id="atp-platform-name">Make Free</span>): <strong id="atp-tool-cost">—</strong> per month</p>
+<p>Estimated net saving per month: <span class="atp-big" id="atp-net">—</span></p>
+<p id="atp-verdict"></p>
+</div>
+</div>
+<h2>How much could automation save your small business?</h2>
+<p>Small businesses lose hours every week to routine admin: answering the same enquiry, chasing the same late invoice, replying to the same five questions. In <a href="https://www.youtube.com/watch?v=7PTOh9ACA2E">Video 05: AI Automation for Small Business</a> we built three automations for exactly this work. This calculator estimates what those three automations could save you — in hours and in money — and subtracts the tool cost, so you see the estimated net saving. <strong>Every number on this page is an estimate, never a measured result.</strong> We have not measured hours saved in a real business, and neither has anyone selling you an automation course. Treat the result as a planning guide, then measure your own first month.</p>
+
+
+<h2>What are we assuming? Read this before trusting the number</h2>
+<ul>
+<li><strong>A month has 4.33 weeks.</strong> Weekly admin hours are multiplied by 4.33 to get monthly hours.</li>
+<li><strong>The automations only touch routine admin.</strong> They address enquiries, invoice reminders, and FAQ replies — not all admin work, and not creative or skilled work.</li>
+<li><strong>The time-saved percentage is a guess.</strong> The default estimate is 30% of routine admin time, adjustable from 5% to 80%. It is not a measured result. No one has measured it for your business yet — including us.</li>
+<li><strong>Each automation contributes one third.</strong> Tick one automation and the estimate uses one third of your percentage; tick two and it uses two thirds. This is a simple planning assumption, not a measured split.</li>
+<li><strong>Your hourly cost is what an hour is worth to you.</strong> Use your real rate or staff cost. If you would spend the saved hour on work that earns nothing, the money figure overstates the benefit.</li>
+<li><strong>Setup time is not counted.</strong> Building the automations takes a few hours the first time. The saving starts after setup, not before it.</li>
+</ul>
+
+<h2>Can you show one worked example?</h2>
+<p>Yes. A small business owner spends <strong>10 hours a week</strong> on routine admin, at <strong>$25 an hour</strong>, and turns on <strong>all three automations</strong> on the <strong>Make Core plan ($12/month billed annually)</strong>, with the default estimate of <strong>30%</strong> of routine admin time removed:</p>
+<div class="atp-table-scroll" tabindex="0" role="region" aria-label="Reference table">
+<table>
+<thead><tr><th>Step</th><th>Maths</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Monthly admin hours</td><td>10 hours/week &times; 4.33 weeks</td><td>43.3 hours</td></tr>
+<tr><td>Estimated hours saved</td><td>43.3 &times; 30% &times; 3 of 3 automations</td><td>12.99 hours (about 13.0)</td></tr>
+<tr><td>Estimated money saved</td><td>12.99 hours &times; $25/hour</td><td>$324.75/month</td></tr>
+<tr><td>Tool cost</td><td>Make Core, annual billing</td><td>$12/month</td></tr>
+<tr><td>Estimated net saving</td><td>$324.75 &minus; $12</td><td><strong>$312.75/month</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p class="atp-note">This is a worked example with round numbers, not a promise. Your real saving depends on how much routine admin you actually have, how well the automations fit your workflow, and whether the freed hours go to work that earns money. Measure your own first month and compare.</p>
+
+<h2>Which platform should run the automations?</h2>
+<div class="atp-table-scroll" tabindex="0" role="region" aria-label="Reference table">
+<table>
+<thead><tr><th>Platform</th><th>Cost</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Make Free</td><td>$0</td><td>Starting out; 1,000 credits a month covers the three automations for a small business.</td></tr>
+<tr><td>Make Core</td><td>$12/month (annual billing)</td><td>When you outgrow the free credits; most power per dollar in our test.</td></tr>
+<tr><td>Make Pro</td><td>$21/month (annual billing)</td><td>Bigger volume or more workflows than Core covers.</td></tr>
+<tr><td>Zapier Free</td><td>$0</td><td>The easiest first setup; fewer free runs than Make.</td></tr>
+<tr><td>Zapier Professional</td><td>$19.99/month (annual billing)</td><td>When you want the widest app library and the simplest interface.</td></tr>
+<tr><td>n8n Cloud Starter</td><td>&euro;20/month (annual billing)</td><td>When you want the most control, including self-hosting later.</td></tr>
+</tbody>
+</table>
+</div>
+<p class="atp-note">Full playbooks: <a href="https://aitoolspay.com/tools/make/">Make</a>, <a href="https://aitoolspay.com/tools/zapier/">Zapier</a>, <a href="https://aitoolspay.com/tools/n8n/">n8n</a>. Prices checked November 21, 2026.</p>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Are the savings on this page guaranteed?</strong><br>No. Every figure is an estimate based on your inputs and the assumptions above. We state plainly, as in Video 05, that no measured hours-saved figure exists. Use the calculator to plan, then measure your own first month.</p>
+<p><strong>Why does the calculator ask for an hourly cost?</strong><br>Because an hour saved is only worth money if the hour would otherwise earn money or cost wages. If you save 10 hours but spend them on work that earns nothing, the money figure is too high. Be honest about your rate.</p>
+<p><strong>Can I start on a free plan?</strong><br>Yes. Make Free ($0) and Zapier Free ($0) both run these three automations for a small business. Start free, measure a month, and pay only when you run out of free credits or runs.</p>
+<p><strong>What if only one automation fits my business?</strong><br>Tick just that one. The estimate scales down to one third of your time-saved percentage, because one automation addresses roughly one third of the routine admin work these three cover. If your business is different, adjust the slider to match your judgement.</p>
+
+<h2>Affiliate disclosure</h2>
+<p>Some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. It never changes our prices or our verdicts.</p>
+
+<h2>Price checked</h2>
+<p><strong>Checked November 21, 2026.</strong> Sources: official pricing pages (make.com, zapier.com, n8n.io) and our workspace verification notes dated November 20, 2026. Prices change and vary by country — re-check before you buy.</p>
+
+<script>
+function atpNum(id, fallback) {
+  var v = parseFloat(document.getElementById(id).value);
+  return isNaN(v) || v < 0 ? fallback : v;
+}
+function atpPctLabel() {
+  document.getElementById('atp-pct-label').textContent = document.getElementById('atp-pct').value + '%';
+}
+function atpCalc() {
+  document.querySelectorAll('#atp-platforms label').forEach(function(l) {
+    var input = l.querySelector('input');
+    l.classList.toggle('atp-picked', input ? input.checked : false);
+  });
+  var hoursWeek = atpNum('atp-hours', 0);
+  var rate = atpNum('atp-rate', 0);
+  var pct = parseFloat(document.getElementById('atp-pct').value) / 100;
+  var selected = 0;
+  ['atp-auto1', 'atp-auto2', 'atp-auto3'].forEach(function(id) {
+    if (document.getElementById(id).checked) selected++;
+  });
+  var platform = document.querySelector('input[name="atp-platform"]:checked');
+  var toolCost = platform ? parseFloat(platform.value) : 0;
+  var platformName = platform ? platform.getAttribute('data-name') : '—';
+  var monthlyAdmin = hoursWeek * 4.33;
+  var hoursSaved = monthlyAdmin * pct * (selected / 3);
+  var moneySaved = hoursSaved * rate;
+  var net = moneySaved - toolCost;
+  document.getElementById('atp-hours-saved').textContent = hoursSaved.toFixed(1) + ' hours';
+  document.getElementById('atp-money-saved').textContent = '$' + moneySaved.toFixed(2);
+  document.getElementById('atp-platform-name').textContent = platformName;
+  document.getElementById('atp-tool-cost').textContent = '$' + toolCost.toFixed(2);
+  document.getElementById('atp-net').textContent = '$' + net.toFixed(2);
+  var verdict = document.getElementById('atp-verdict');
+  if (selected === 0) {
+    verdict.textContent = 'Tick at least one automation above to see an estimate — with none selected, nothing is automated and nothing is saved.';
+  } else if (net > 0) {
+    verdict.textContent = 'On these estimates, the automations save about $' + net.toFixed(2) + ' a month after the tool cost. Remember: this is an estimate. Measure your first real month before deciding it worked.';
+  } else if (net === 0) {
+    verdict.textContent = 'On these estimates, the saving exactly covers the tool cost. The real question is whether the hours feel worth it to you.';
+  } else {
+    verdict.textContent = 'On these estimates, the tool costs more than the time saved is worth at your hourly rate. Try a free plan first, raise the admin hours you automate, or check whether your hourly cost is set too low.';
+  }
+}
+atpPctLabel();
+atpCalc();
+</script>
+</div>
+<div class="atp-cta"><strong>More from AI Tools That Pay:</strong> the full playbook for this tool, comparisons and more free calculators at <a href="https://aitoolspay.com/tools/automation-roi-calculator/">aitoolspay.com</a> &mdash; and the video test on <a href="https://www.youtube.com/@PayWithAITools">YouTube</a>.</div>
+</div>
+<div class="atp-foot">Free and open source (MIT) &mdash; <a href="https://aitoolspay.com/">aitoolspay.com</a> &middot; <a href="https://www.youtube.com/@PayWithAITools">YouTube</a></div>
+</body>
+</html>

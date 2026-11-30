@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Stack Cost Calculator — What Your AI Tools Really Cost | AI Tools That Pay</title>
+<meta name="description" content="Add up your AI tool subscriptions before you pay. Tick the tools you use, switch monthly or annual billing, and see your real monthly and yearly total.">
+<style>
+body{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;margin:0;color:#1f2937;line-height:1.65}
+.atp-bar{background:#0A1628;color:#fff;padding:14px 20px}
+.atp-bar a{color:#fff;text-decoration:none;font-weight:700}
+.atp-bar a span{color:#22C55E}
+.atp-bar .atp-nav{float:right}
+.atp-bar .atp-nav a{color:#cbd5e1;font-weight:400;margin-left:18px;font-size:14px}
+.atp-wrap{max-width:820px;margin:0 auto;padding:24px 20px 40px}
+.atp-wrap h1{font-size:28px;line-height:1.3;color:#0A1628}
+.atp-cta{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:20px;margin:32px 0}
+.atp-cta a{color:#15803d}
+.atp-foot{border-top:1px solid #e2e8f0;padding:20px;text-align:center;font-size:14px;color:#6b7280}
+.atp-foot a{color:#15803d}
+@media (max-width:600px){.atp-bar .atp-nav{display:none}}
+</style>
+</head>
+<body>
+<div class="atp-bar"><a href="https://aitoolspay.com/">AI Tools <span>That Pay</span></a><span class="atp-nav"><a href="index.html">All calculators</a><a href="https://aitoolspay.com/tools/">Tool guides</a><a href="https://www.youtube.com/@PayWithAITools">YouTube</a></span></div>
+<div class="atp-wrap">
+<h1>AI Stack Cost Calculator — What Your AI Tools Really Cost</h1>
+<style>
+.atp-tool{font-family:inherit;max-width:760px;margin:0 auto}
+.atp-tool .atp-box{border:2px solid #0A1628;border-radius:12px;padding:20px;background:#fff;margin:20px 0}
+.atp-tool .atp-results{background:#0A1628;color:#fff;border-radius:12px;padding:20px;margin:20px 0}
+.atp-tool .atp-results .atp-big{font-size:2em;font-weight:700;color:#22C55E}
+.atp-tool .atp-toggle{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.atp-tool .atp-toggle button{padding:10px 16px;border:2px solid #0A1628;border-radius:999px;background:#fff;color:#0A1628;font-weight:700;cursor:pointer}
+.atp-tool .atp-toggle button.atp-on{background:#22C55E;border-color:#22C55E;color:#0A1628}
+.atp-tool .atp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.atp-tool .atp-item{border:1px solid #ddd;border-radius:8px;padding:12px;display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.atp-tool .atp-item input{margin-top:4px;accent-color:#22C55E;width:18px;height:18px}
+.atp-tool .atp-item .atp-price{font-weight:700;color:#0A1628}
+.atp-tool .atp-note{font-size:.9em;color:#555}
+.atp-tool table{width:100%;border-collapse:collapse;margin:16px 0}
+.atp-tool th,.atp-tool td{border:1px solid #ddd;padding:8px;text-align:left}
+.atp-tool th{background:#0A1628;color:#fff}
+</style>
+<div class="atp-tool">
+<p><strong>TL;DR: Tick the AI tools you actually use, pick monthly or annual billing, and see what your stack really costs per month and per year — before the subscriptions quietly add up.</strong></p>
+<p><strong>Price checked:</strong> November 21, 2026. Prices below were verified against the official pricing pages of each tool, and against our own workspace verification notes dated November 20, 2026, for ChatGPT, Claude, Make, Zapier, n8n, Canva, CapCut, ElevenLabs, Suno, OpusClip, and Vizard. Re-check before you buy — prices change and vary by country.</p>
+
+<div class="atp-workspace">
+<div class="atp-box">
+<p><strong>Billing:</strong></p>
+<div class="atp-toggle" role="group" aria-label="Billing period">
+<button type="button" id="atp-bill-monthly" class="atp-on" onclick="atpSetBilling('monthly')">Monthly billing</button>
+<button type="button" id="atp-bill-annual" onclick="atpSetBilling('annual')">Annual billing (pay yearly, lower monthly price)</button>
+</div>
+<p class="atp-note" id="atp-billing-note">Monthly billing shows each tool's month-to-month price. Tools with no monthly-billed price use their standard monthly price.</p>
+<p><strong>Tick the tools you use:</strong></p>
+<div class="atp-grid" id="atp-tools">
+<label class="atp-item"><input type="checkbox" data-monthly="20" data-annual="20" data-name="ChatGPT Plus" onchange="atpCalc()"><span><strong>ChatGPT Plus</strong><br><span class="atp-price">$20/month</span><br><span class="atp-note">No annual discount; same price either way.</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="20" data-annual="17" data-name="Claude Pro" onchange="atpCalc()"><span><strong>Claude Pro</strong><br><span class="atp-price">$20/month, or $17/month billed annually</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="19.99" data-annual="19.99" data-name="Google AI Pro" onchange="atpCalc()"><span><strong>Google AI Pro</strong><br><span class="atp-price">$19.99/month</span><br><span class="atp-note">No annual discount; same price either way.</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="16" data-annual="12" data-name="Make Core" onchange="atpCalc()"><span><strong>Make Core</strong><br><span class="atp-price">$16/month, or $12/month billed annually</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="29.99" data-annual="19.99" data-name="Zapier Professional" onchange="atpCalc()"><span><strong>Zapier Professional</strong><br><span class="atp-price">$29.99/month, or $19.99/month billed annually</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="24" data-annual="20" data-name="n8n Cloud Starter" onchange="atpCalc()"><span><strong>n8n Cloud Starter</strong><br><span class="atp-price">$24/month, or &euro;20/month billed annually</span><br><span class="atp-note">n8n lists its price in euros; the $ figures are its US-dollar list prices.</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="18" data-annual="12" data-name="Canva Pro" onchange="atpCalc()"><span><strong>Canva Pro</strong><br><span class="atp-price">$18/month, or $12/month billed annually</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="19.99" data-annual="19.99" data-name="CapCut Pro" onchange="atpCalc()"><span><strong>CapCut Pro</strong><br><span class="atp-price">$19.99/month</span><br><span class="atp-note">No annual discount; same price either way.</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="6" data-annual="5" data-name="ElevenLabs Starter" onchange="atpCalc()"><span><strong>ElevenLabs Starter</strong><br><span class="atp-price">$6/month, or $5/month billed annually</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="10" data-annual="8" data-name="Suno Pro" onchange="atpCalc()"><span><strong>Suno Pro</strong><br><span class="atp-price">$10/month, or $8/month billed annually</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="29" data-annual="14.5" data-name="OpusClip Pro" onchange="atpCalc()"><span><strong>OpusClip Pro</strong><br><span class="atp-price">$29/month, or $14.50/month billed annually</span></span></label>
+<label class="atp-item"><input type="checkbox" data-monthly="29" data-annual="14.5" data-name="Vizard Creator" onchange="atpCalc()"><span><strong>Vizard Creator</strong><br><span class="atp-price">$29/month, or $14.50/month billed annually</span></span></label>
+</div>
+</div>
+
+<div class="atp-results" aria-live="polite">
+<p><strong>Your stack (<span id="atp-count">0</span> tools ticked, <span id="atp-mode">monthly billing</span>)</strong></p>
+<p>Monthly total: <span class="atp-big" id="atp-monthly">$0.00</span></p>
+<p>Yearly total: <span class="atp-big" id="atp-yearly">$0.00</span></p>
+<p id="atp-list">Tick a tool above to see your total.</p>
+<p id="atp-saving"></p>
+</div>
+</div>
+<h2>How much does your AI tool stack cost?</h2>
+<p>Most people pay for AI tools one at a time, so the total never feels real — until the card statement arrives. This calculator adds up the tools we have actually tested and priced, so you can see the real monthly and yearly cost of your stack.</p>
+<p><strong>Start free — pay only for the tools you hit the limit on every day.</strong> Every tool below has a free plan or free tier. Do not pay for a tool until the free version is the bottleneck in work you are already doing.</p>
+
+
+<h2>Which tools are worth paying for first?</h2>
+<p>Pay in this order: first the tool that earns you money or saves you hours every day, then the tool you hit the free limit on, then everything else. A $20 tool that helps you finish one extra paid job a week pays for itself; a $20 tool you open twice a month does not. Our rule, from testing: if you have not hit the free limit in the last seven days, you do not need the paid plan yet.</p>
+
+<h2>How do monthly and annual billing compare?</h2>
+<div class="atp-table-scroll" tabindex="0" role="region" aria-label="Reference table">
+<table>
+<thead><tr><th>Tool</th><th>Monthly billing</th><th>Annual billing (per month)</th><th>You save per year</th></tr></thead>
+<tbody>
+<tr><td>ChatGPT Plus</td><td>$20</td><td>$20</td><td>$0</td></tr>
+<tr><td>Claude Pro</td><td>$20</td><td>$17</td><td>$36</td></tr>
+<tr><td>Google AI Pro</td><td>$19.99</td><td>$19.99</td><td>$0</td></tr>
+<tr><td>Make Core</td><td>$16</td><td>$12</td><td>$48</td></tr>
+<tr><td>Zapier Professional</td><td>$29.99</td><td>$19.99</td><td>$120</td></tr>
+<tr><td>n8n Cloud Starter</td><td>$24</td><td>&euro;20 (about $20)</td><td>About $48</td></tr>
+<tr><td>Canva Pro</td><td>$18</td><td>$12</td><td>$72</td></tr>
+<tr><td>CapCut Pro</td><td>$19.99</td><td>$19.99</td><td>$0</td></tr>
+<tr><td>ElevenLabs Starter</td><td>$6</td><td>$5</td><td>$12</td></tr>
+<tr><td>Suno Pro</td><td>$10</td><td>$8</td><td>$24</td></tr>
+<tr><td>OpusClip Pro</td><td>$29</td><td>$14.50</td><td>$174</td></tr>
+<tr><td>Vizard Creator</td><td>$29</td><td>$14.50</td><td>$174</td></tr>
+</tbody>
+</table>
+</div>
+<p class="atp-note">Annual-billing prices are the monthly price you pay when billed yearly. OpusClip and Vizard show the biggest annual saving — but only pay annually for a tool you are sure you will still use in six months. Prices checked November 21, 2026; n8n's euro price converts at roughly $1 per &euro;1 in the calculator, so treat its dollar total as approximate.</p>
+
+<h2>What does a typical starter stack cost?</h2>
+<p>Three examples, using annual billing where it saves money:</p>
+<ul>
+<li><strong>Writer starter stack:</strong> ChatGPT Plus ($20) + Canva Pro ($12) = <strong>$32/month, $384/year</strong>.</li>
+<li><strong>Automation starter stack:</strong> Make Core ($12) + ChatGPT Plus ($20) = <strong>$32/month, $384/year</strong>.</li>
+<li><strong>Video starter stack:</strong> CapCut Pro ($19.99) + OpusClip Pro ($14.50) = <strong>$34.49/month, $413.88/year</strong>.</li>
+</ul>
+<p>All three stay under $35 a month. If your stack costs more than that and you are not earning from it yet, drop the tool you used least last week.</p>
+
+<h2>Frequently asked questions</h2>
+<p><strong>Do I need to pay for any AI tool to start making money?</strong><br>No. Every tool on this page has a free plan. Start free, earn your first dollar, then pay for the tool that is limiting you.</p>
+<p><strong>Is annual billing always cheaper?</strong><br>Yes per month, but only if you keep using the tool all year. Paying monthly for three months to test a tool costs less than paying annually and quitting after two.</p>
+<p><strong>Why is n8n priced in euros?</strong><br>n8n is a European company and lists its Cloud Starter plan at &euro;20 a month billed annually. The $24 monthly and $20 annual figures here are its US-dollar list prices; your card may charge a slightly different amount depending on the exchange rate.</p>
+<p><strong>How often are these prices checked?</strong><br>We checked them on November 21, 2026, against the official pricing pages and our verification notes from November 20, 2026. Prices change often — always check the official pricing page before you buy.</p>
+
+<h2>Affiliate disclosure</h2>
+<p>Some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. It never changes our prices or our verdicts: a tool we do not recommend stays unrecommended, affiliate link or not.</p>
+
+<h2>Price checked</h2>
+<p><strong>Checked November 21, 2026.</strong> Sources: official pricing pages (chatgpt.com, claude.com, gemini.google.com, make.com, zapier.com, n8n.io, canva.com, capcut.com, elevenlabs.io, suno.com, opus.pro, vizard.ai) and our workspace verification notes dated November 20, 2026. Prices change and vary by country — re-check before you buy.</p>
+
+<script>
+var atpBilling = 'monthly';
+function atpSetBilling(mode) {
+  atpBilling = mode;
+  document.getElementById('atp-bill-monthly').classList.toggle('atp-on', mode === 'monthly');
+  document.getElementById('atp-bill-annual').classList.toggle('atp-on', mode === 'annual');
+  document.getElementById('atp-billing-note').textContent = mode === 'annual'
+    ? 'Annual billing shows each tool\u2019s monthly price when billed yearly. Tools with no annual discount use their standard monthly price.'
+    : 'Monthly billing shows each tool\u2019s month-to-month price. Tools with no monthly-billed price use their standard monthly price.';
+  atpCalc();
+}
+function atpMoney(n) { return '$' + n.toFixed(2); }
+function atpCalc() {
+  var boxes = document.querySelectorAll('#atp-tools input[type="checkbox"]');
+  var monthly = 0, count = 0, names = [];
+  var monthlyTotalIfMonthly = 0;
+  boxes.forEach(function(b) {
+    if (b.checked) {
+      count++;
+      names.push(b.getAttribute('data-name'));
+      var price = parseFloat(b.getAttribute(atpBilling === 'annual' ? 'data-annual' : 'data-monthly'));
+      monthly += price;
+      monthlyTotalIfMonthly += parseFloat(b.getAttribute('data-monthly'));
+    }
+  });
+  var yearly = monthly * 12;
+  document.getElementById('atp-count').textContent = count;
+  document.getElementById('atp-mode').textContent = atpBilling === 'annual' ? 'annual billing' : 'monthly billing';
+  document.getElementById('atp-monthly').textContent = atpMoney(monthly);
+  document.getElementById('atp-yearly').textContent = atpMoney(yearly);
+  document.getElementById('atp-list').textContent = count === 0
+    ? 'Tick a tool above to see your total.'
+    : 'Selected: ' + names.join(', ') + '.';
+  var savingEl = document.getElementById('atp-saving');
+  if (count > 0 && atpBilling === 'annual' && monthlyTotalIfMonthly > monthly) {
+    savingEl.textContent = 'Annual billing saves you about ' + atpMoney((monthlyTotalIfMonthly - monthly) * 12) + ' a year on this stack versus paying month to month.';
+  } else if (count > 0 && atpBilling === 'monthly' && monthlyTotalIfMonthly > monthly) {
+    savingEl.textContent = '';
+  } else {
+    savingEl.textContent = '';
+  }
+}
+atpCalc();
+</script>
+</div>
+<div class="atp-cta"><strong>More from AI Tools That Pay:</strong> the full playbook for this tool, comparisons and more free calculators at <a href="https://aitoolspay.com/tools/ai-stack-cost-calculator/">aitoolspay.com</a> &mdash; and the video test on <a href="https://www.youtube.com/@PayWithAITools">YouTube</a>.</div>
+</div>
+<div class="atp-foot">Free and open source (MIT) &mdash; <a href="https://aitoolspay.com/">aitoolspay.com</a> &middot; <a href="https://www.youtube.com/@PayWithAITools">YouTube</a></div>
+</body>
+</html>
