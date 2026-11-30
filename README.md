@@ -21,6 +21,14 @@ Free, open-source calculators for making money with AI tools. No sign-up, no tra
 | [Upwork Fee Calculator — What You Keep After the Service Fee](https://bk412008.github.io/ai-tools-that-pay/upwork-fee-calculator.html) | Upwork's fee is no longer flat 10%: since May 2025 it is 0-15% per contract. See your take-home, withdrawal cost and what to charge. | [Playbook](https://aitoolspay.com/tools/upwork-fee-calculator/) |
 | [YouTube Earnings Calculator — Views to Dollars (and Time to YPP)](https://bk412008.github.io/ai-tools-that-pay/youtube-earnings-calculator.html) | Estimate YouTube ad revenue from your views by niche, plus watch hours and months to YPP (1,000 subs, 4,000 or 8,000 hours). Estimates only. | [Playbook](https://aitoolspay.com/tools/youtube-earnings-calculator/) |
 
+## Agent skills
+
+The same calculators as installable agent skills (`SKILL.md` + script) — tested against the same numbers as the calculators and the site. First one live, more to come:
+
+| Skill | What it does |
+|---|---|
+| [etsy-profit](skills/etsy-profit/SKILL.md) | Real Etsy profit per sale: $0.20 listing, 6.5% transaction, 3% + $0.25 processing, optional Offsite Ads, free-shipping break-even. |
+
 ## Use them
 
 - **On the web:** open [https://bk412008.github.io/ai-tools-that-pay/](https://bk412008.github.io/ai-tools-that-pay/) and pick a calculator.
