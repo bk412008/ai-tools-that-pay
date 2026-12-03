@@ -23,11 +23,12 @@ Free, open-source calculators for making money with AI tools. No sign-up, no tra
 
 ## Agent skills
 
-The same calculators as installable agent skills (`SKILL.md` + script) — tested against the same numbers as the calculators and the site. First one live, more to come:
+The same calculators as installable agent skills (`SKILL.md` + script) — tested against the same numbers as the calculators and the site. Two live, more to come:
 
 | Skill | What it does |
 |---|---|
 | [etsy-profit](skills/etsy-profit/SKILL.md) | Real Etsy profit per sale: $0.20 listing, 6.5% transaction, 3% + $0.25 processing, optional Offsite Ads, free-shipping break-even. |
+| [freelance-rate](skills/freelance-rate/SKILL.md) | The hourly rate you actually need: income goal, billable hours, overhead and tax — plus a `--compare-rate` test of whether a platform's listed rate (e.g. Mercor $85/hr) clears your floor. |
 
 ## Use them
 
