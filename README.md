@@ -23,12 +23,15 @@ Free, open-source calculators for making money with AI tools. No sign-up, no tra
 
 ## Agent skills
 
-The same calculators as installable agent skills (`SKILL.md` + script) — tested against the same numbers as the calculators and the site. Two live, more to come:
+The same calculators as installable agent skills (`SKILL.md` + script) — tested against the same numbers as the calculators and the site. Five live, more to come:
 
 | Skill | What it does |
 |---|---|
 | [etsy-profit](skills/etsy-profit/SKILL.md) | Real Etsy profit per sale: $0.20 listing, 6.5% transaction, 3% + $0.25 processing, optional Offsite Ads, free-shipping break-even. |
 | [freelance-rate](skills/freelance-rate/SKILL.md) | The hourly rate you actually need: income goal, billable hours, overhead and tax — plus a `--compare-rate` test of whether a platform's listed rate (e.g. Mercor $85/hr) clears your floor. |
+| [youtube-earnings](skills/youtube-earnings/SKILL.md) | Views to dollars and months to YPP: estimated ad-revenue range by niche, monthly watch hours, and progress to 1,000 subs + 4,000/8,000 hours — with the channel's own Dec 2, 2026 numbers as the worked example. |
+| [short-form-video-earnings](skills/short-form-video-earnings/SKILL.md) | Shorts and TikTok views to dollars: estimated earnings range per 1,000 views, and how many views $100/$500/$1,000 a month actually takes. |
+| [upwork-fee](skills/upwork-fee/SKILL.md) | What an Upwork contract really pays: per-contract service fee (0–15% since May 2025, not flat 10%), Connects at $0.15, withdrawal fees, client-side 5%, and what to bill to keep a target. |
 
 ## Use them
 
